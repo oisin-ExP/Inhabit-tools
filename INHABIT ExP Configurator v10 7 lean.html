@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>INHABIT ExP -- Create Your Place</title>
+<style>:root{--navy:#1A3A5C;--navy2:#0f2238;--gold:#F0B429;--teal:#0D7A8A;--green:#2D6A4F;--pink:#C0396A;--lime:#7CB518;--lime2:#A8D429;--purple:#6B5CE7;--ink:#1C1C1C;--ink2:#4a5568;--ink3:#718096;--rule:#e2e8f0;--bg:#f4f6f9;--white:#ffffff;--r:8px;--c-place:#6B5CE7;--c-gen:#F0B429;--c-store:#C0396A;--c-dist:#0D7A8A;--c-exch:#7CB518;--c-mkt:#1A8A6E;--c-rev:#2D6A4F;}*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}html{font-size:14px}body{font-family:'Calibri',system-ui,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh}button,select,input{font-family:inherit;font-size:13px}.hdr{background:var(--navy2);color:#fff;padding:0 20px;display:flex;align-items:center;justify-content:space-between;height:52px;position:sticky;top:0;z-index:300;border-bottom:3px solid var(--gold)}.hdr-left{display:flex;align-items:baseline;gap:10px}.hdr-logo{font-size:15px;font-weight:700;letter-spacing:2.5px}.hdr-sub{font-size:10px;letter-spacing:2px;color:var(--gold);text-transform:uppercase}.hdr-right{display:flex;align-items:center;gap:8px}.view-seg{display:flex;background:rgba(255,255,255,0.1);border-radius:4px;border:1px solid rgba(255,255,255,0.15)}.vseg{padding:5px 12px;font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;border:none;background:transparent;color:rgba(255,255,255,0.55);cursor:pointer;transition:all .15s}.vseg.on{background:var(--gold);color:var(--navy2)}.dl-btn{background:var(--teal);color:#fff;border:none;padding:5px 12px;border-radius:4px;font-size:10px;font-weight:700;letter-spacing:1px;cursor:pointer}.ver{font-size:9px;color:rgba(255,255,255,0.3);letter-spacing:1px}.tab-bar{background:#fff;border-bottom:2px solid var(--rule);display:flex;overflow-x:auto;-webkit-overflow-scrolling:touch;position:sticky;top:52px;z-index:200;padding:0 16px}.tb{padding:11px 16px;font-size:10.5px;letter-spacing:1.3px;text-transform:uppercase;font-weight:700;color:var(--ink3);border:none;background:none;border-bottom:3px solid transparent;margin-bottom:-2px;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent}.tb:hover{color:var(--navy)}.tb.on{color:var(--navy);border-bottom-color:var(--gold)}.tb.dev{color:var(--c-store)}.tb.dev.on{border-bottom-color:var(--c-store)}.tp{display:none}.tp.on{display:block}.wrap{max-width:1200px;margin:0 auto;padding:20px}.landing-hero{text-align:center;padding:28px 20px 20px;background:linear-gradient(135deg,var(--navy2) 0%,#1a3a5c 100%);color:#fff;margin:-20px -20px 24px;border-radius:0}.hero-eq{font-size:28px;font-weight:700;letter-spacing:4px;color:var(--gold);margin-bottom:6px}.hero-sub{font-size:12px;letter-spacing:2px;color:rgba(255,255,255,0.55);text-transform:uppercase;margin-bottom:16px}.hero-cta{font-size:14px;color:rgba(255,255,255,0.8);max-width:580px;margin:0 auto;line-height:1.6}.app-section-lbl{font-size:10px;letter-spacing:2px;text-transform:uppercase;font-weight:700;color:var(--ink3);margin:0 0 14px}.app-cards-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-bottom:8px}.acard{border:2px solid var(--rule);border-radius:var(--r);background:#fff;cursor:pointer;transition:all .2s;overflow:hidden;position:relative}.acard:hover{border-color:var(--gold);transform:translateY(-2px);box-shadow:0 6px 20px rgba(0,0,0,0.1)}.acard.on{border-color:var(--gold);box-shadow:0 0 0 3px rgba(240,180,41,0.2)}.acard-top{padding:16px 14px 10px;text-align:center}.acard-icon{font-size:26px;margin-bottom:8px}.acard-name{font-size:12.5px;font-weight:700;color:var(--navy);margin-bottom:3px}.acard-desc{font-size:11px;color:var(--ink3);line-height:1.4}.acard-results{padding:10px 12px;background:var(--bg);border-top:1px solid var(--rule)}.acard-bar{height:6px;border-radius:3px;display:flex;overflow:hidden;gap:1px;margin-bottom:6px}.acard-bar span{height:100%}.acard-stats{display:flex;justify-content:space-between;align-items:baseline}.acard-payback{font-size:13px;font-weight:700;color:var(--navy)}.acard-capex{font-size:10px;color:var(--ink3)}.acard-cta{position:absolute;top:10px;right:10px;font-size:9px;letter-spacing:1px;text-transform:uppercase;font-weight:700;background:var(--gold);color:var(--navy2);padding:2px 7px;border-radius:3px;display:none}.acard.on .acard-cta{display:block}.dash-grid{display:grid;grid-template-columns:380px 1fr 300px;gap:16px;align-items:start}.cats-two-col{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}@media(max-width:700px){.cats-two-col{grid-template-columns:1fr}}@media(max-width:1000px){.dash-grid{grid-template-columns:1fr 1fr}}@media(max-width:680px){.dash-grid{grid-template-columns:1fr}}.dash-back{display:flex;align-items:center;gap:8px;margin-bottom:16px;cursor:pointer;color:var(--teal);font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase}.dash-back:hover{color:var(--navy)}.dash-app-lbl{font-size:18px;font-weight:700;color:var(--navy);margin-bottom:2px}.dash-app-sub{font-size:11px;color:var(--ink3);margin-bottom:20px}.cat-block{border-radius:var(--r);overflow:hidden;margin-bottom:10px;border:1px solid var(--rule)}.cat-hdr{display:flex;align-items:center;justify-content:space-between;padding:11px 14px;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent;border-bottom:1px solid transparent}.cat-hdr-left{display:flex;align-items:center;gap:10px}.cat-dot{width:12px;height:12px;border-radius:3px;flex-shrink:0}.cat-name{font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase}.cat-tag{font-size:9px;letter-spacing:1px;text-transform:uppercase;font-weight:700;padding:2px 7px;border-radius:10px;margin-left:6px}.cat-chevron{font-size:14px;color:inherit;opacity:0.5;transition:transform .2s;line-height:1}.cat-body{padding:14px;background:#fff}.cat-body.closed{display:none}.cat-block.open .cat-chevron{transform:rotate(0deg)}.cat-block.place .cat-hdr{background:rgba(107,92,231,0.1);color:var(--c-place);border-bottom-color:rgba(107,92,231,0.15)}.cat-block.place .cat-dot{background:var(--c-place)}.cat-block.t1 .cat-hdr{background:rgba(124,181,24,0.1);color:var(--c-exch);border-bottom-color:rgba(124,181,24,0.15)}.cat-block.t1 .cat-dot{background:var(--c-exch)}.cat-block.t2 .cat-hdr{background:rgba(26,138,110,0.1);color:var(--c-mkt);border-bottom-color:rgba(26,138,110,0.15)}.cat-block.t2 .cat-dot{background:var(--c-mkt)}.cat-block.rev .cat-hdr{background:rgba(45,106,79,0.1);color:var(--c-rev);border-bottom-color:rgba(45,106,79,0.15)}.cat-block.rev .cat-dot{background:var(--c-rev)}.sub-section{margin-bottom:12px;border-radius:4px;overflow:hidden;border:1px solid var(--rule)}.sub-hdr{display:flex;align-items:center;justify-content:space-between;padding:8px 11px;cursor:pointer;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;user-select:none;-webkit-tap-highlight-color:transparent}.sub-body{padding:10px 11px;background:#fff}.sub-body.closed{display:none}.sub-section.gen .sub-hdr{background:rgba(240,180,41,0.12);color:#92400e}.sub-section.store .sub-hdr{background:rgba(192,57,106,0.1);color:var(--c-store)}.sub-section.dist .sub-hdr{background:rgba(13,122,138,0.1);color:var(--c-dist)}.sub-section.exch .sub-hdr{background:rgba(124,181,24,0.12);color:var(--c-exch)}.field{margin-bottom:10px}.field:last-child{margin-bottom:0}.field label{display:block;font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--ink2);margin-bottom:4px}.field .hint{font-size:11px;color:var(--ink3);margin-top:2px;line-height:1.4}.field select,.field input{width:100%;padding:7px 10px;border:1px solid var(--rule);border-radius:4px;background:var(--bg);color:var(--ink);outline:none}.field select:focus,.field input:focus{border-color:var(--teal);background:#fff}.field input[readonly]{background:#f0f4f8;color:var(--navy);font-weight:700;cursor:default}.cl{display:flex;flex-direction:column;gap:5px}.ci{display:flex;align-items:flex-start;gap:9px;padding:7px 9px;border:1px solid var(--rule);border-radius:4px;background:var(--bg);cursor:pointer;transition:background .1s}.ci:hover{background:#edf2f7}.ci.has-rev{border-left:3px solid var(--c-rev)}.ci input[type=checkbox]{margin-top:2px;width:14px;height:14px;flex-shrink:0;accent-color:var(--teal)}.ci-body{flex:1}.ci-name{font-size:12px;font-weight:600;color:var(--navy)}.ci-meta{font-size:10.5px;color:var(--ink3);margin-top:1px}.rev-pip{display:inline-block;font-size:8px;letter-spacing:1px;text-transform:uppercase;font-weight:700;padding:1px 5px;border-radius:3px;background:rgba(45,106,79,0.12);color:var(--c-rev);margin-left:4px}.results{background:var(--navy2);color:#fff;border-radius:var(--r);padding:18px;position:sticky;top:108px}.rt{font-size:9.5px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:2px}.rsub{font-size:10px;color:rgba(255,255,255,0.35);margin-bottom:16px}.kpi{margin-bottom:12px;position:relative}.kpi-n{position:absolute;right:0;top:0;font-size:18px;font-weight:700;color:rgba(255,255,255,0.06)}.kpi-lbl{font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,0.45);margin-bottom:2px}.kpi-val{font-size:22px;font-weight:700;line-height:1.1;color:#fff}.kpi-val.gold{color:var(--gold)}.kpi-val.teal{color:#4dd0e1}.kpi-val.grn{color:#6ee7b7}.kpi-note{font-size:10.5px;color:rgba(255,255,255,0.35);margin-top:1px}.rr{border:none;border-top:1px solid rgba(255,255,255,0.07);margin:10px 0}.rev-stk{font-size:10.5px}.rev-stk .rrow{display:flex;justify-content:space-between;padding:3px 0;border-bottom:1px solid rgba(255,255,255,0.05);color:rgba(255,255,255,0.55)}.rev-stk .rrow strong{color:#6ee7b7}.rev-stk .rrow.tot{color:#fff;font-weight:700;border-top:1px solid rgba(255,255,255,0.15);border-bottom:none;padding-top:5px;margin-top:2px}.bar{height:7px;border-radius:4px;display:flex;overflow:hidden;gap:1px;margin:6px 0}.bar span{height:100%;transition:flex .3s}.bleg{display:grid;grid-template-columns:1fr 1fr;gap:2px 8px;margin-top:6px}.bl{display:flex;align-items:center;gap:5px;font-size:10px;color:rgba(255,255,255,0.6)}.bldot{width:7px;height:7px;border-radius:50%;flex-shrink:0}.btn-r{width:100%;margin-top:12px;padding:11px;background:var(--gold);color:var(--navy2);font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;border:none;border-radius:4px;cursor:pointer}.btn-r:hover{opacity:.88}.int-sec{border-left:3px solid var(--c-store);padding-left:12px;margin-top:12px}.int-lbl{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--c-store);font-weight:700;margin-bottom:6px}.int-row{font-size:11px;color:rgba(255,255,255,0.5);line-height:1.9}.int-row b{color:rgba(255,255,255,0.8)}.rcard{background:#f0faf4;border:1px solid #b7dfc9;border-left:3px solid var(--c-rev);border-radius:4px;padding:11px;margin:6px 0;display:none}.rcard.on{display:block}.rcard-t{font-size:9.5px;letter-spacing:1.5px;text-transform:uppercase;font-weight:700;color:var(--c-rev);margin-bottom:8px}.rcard-note{font-size:11px;color:var(--ink3);line-height:1.5;margin-bottom:8px}.rcard-res{font-size:12.5px;font-weight:700;color:var(--c-rev);text-align:right;margin-top:5px;padding-top:5px;border-top:1px solid #b7dfc9}.pg-title{font-size:18px;font-weight:700;color:var(--navy);margin-bottom:4px}.pg-sub{font-size:13px;color:var(--ink3);margin-bottom:20px}.plans-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}.plan-card{background:#fff;border:1px solid var(--rule);border-radius:var(--r);padding:16px}.plan-card .pname{font-size:13px;font-weight:700;color:var(--navy);margin-bottom:4px}.plan-card .pconfig{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--teal);margin-bottom:10px}.plan-card .pstat{display:flex;justify-content:space-between;font-size:12px;padding:3px 0;border-bottom:1px solid var(--rule)}.plan-card .pstat:last-child{border:none}.plan-card .pstat span{color:var(--ink2)}.plan-card .pstat strong{color:var(--navy)}.plan-diagram{display:flex;gap:3px;padding:10px;background:var(--bg);border-radius:4px;margin:10px 0;align-items:center;flex-wrap:wrap}.buggy-svg{width:14px;height:26px;background:var(--teal);border-radius:2px;position:relative;flex-shrink:0}.buggy-svg::after{content:'';position:absolute;top:3px;left:2px;right:2px;height:6px;background:var(--gold);border-radius:1px}.court{width:10px;height:26px;border:1px dashed var(--gold);border-radius:2px;background:rgba(240,180,41,0.08)}.assump-table{width:100%;border-collapse:collapse;font-size:12px}.assump-table th{background:var(--bg);padding:8px 12px;text-align:left;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--navy);border-bottom:2px solid var(--rule)}.assump-table td{padding:8px 12px;border-bottom:1px solid var(--rule);vertical-align:top}.assump-table td.lbl{font-weight:700;color:var(--navy);width:30%}.assump-table td.val{font-weight:600;color:var(--teal);width:22%}.callout{border-left:4px solid var(--gold);padding:12px 16px;background:#fff;border-radius:0 var(--r) var(--r) 0;margin:14px 0}.callout p{font-size:13px;color:var(--ink2);line-height:1.6;font-style:italic}.eq-box{text-align:center;background:var(--navy2);color:#fff;border-radius:var(--r);padding:20px;margin:16px 0}.eq-main{font-size:22px;font-weight:700;letter-spacing:3px;color:var(--gold)}.eq-sub{font-size:11px;color:rgba(255,255,255,0.5);letter-spacing:2px;margin-top:4px}.psheet-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:12px}.pitem{padding:11px;background:var(--bg);border-radius:4px}#pdfModalHeader,#pdfActions{display:none!important}}.prod-cat-block{border:1px solid var(--rule);border-radius:var(--r);margin-bottom:10px;overflow:hidden}.prod-cat-hdr{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;cursor:pointer;background:#fff;font-size:12px;font-weight:700;color:var(--navy);letter-spacing:0.5px;border-bottom:2px solid transparent;-webkit-tap-highlight-color:transparent;user-select:none}.prod-cat-hdr:hover{background:var(--bg)}.prod-cat-chev{font-size:16px;font-weight:300;color:var(--teal);opacity:0.7}.prod-cat-body{padding:14px;background:#fff}.prod-cat-body.closed{display:none}.pitem .pn{font-size:12px;font-weight:700;color:var(--navy)}.pitem .ps{font-size:10px;color:var(--ink3);margin-top:2px;font-family:monospace}.pitem .pp{font-size:12px;font-weight:700;color:var(--teal);margin-top:4px}.gate-wrap{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:260px;gap:12px;text-align:center}.gate-input{padding:10px 16px;border:1px solid var(--rule);border-radius:4px;font-size:14px;width:220px;text-align:center}.gate-btn{padding:9px 22px;background:var(--navy);color:#fff;border:none;border-radius:4px;font-weight:700;cursor:pointer}.gate-err{color:var(--c-store);font-size:12px}.hidden{display:none!important}.sec-lbl{font-size:10px;letter-spacing:2px;text-transform:uppercase;font-weight:700;color:var(--ink3);margin:14px 0 8px;padding-bottom:5px;border-bottom:1px solid var(--rule)}</style>
+</head>
+<body>
+<header class="hdr"><div class="hdr-left"><span class="hdr-logo">INHABIT</span><span class="hdr-sub">Energy eXchange Place</span></div><div class="hdr-right"><div class="view-seg"><button class="vseg on" id="v_host" onclick="setView('host')">Your Place</button><button class="vseg" id="v_dev" onclick="setView('dev')">Developer</button></div><button class="dl-btn" onclick="dlSelf()" title="Download PDF summary">&#8681; Download PDF</button><span class="ver">V10.1</span></div>
+</header>
+<div class="tab-bar"><button class="tb on" id="tb_calc" onclick="showTab('calc')">Calculator</button><button class="tb" id="tb_plans" onclick="showTab('plans')">Plans</button><button class="tb" id="tb_product" onclick="showTab('product')">Product</button><button class="tb" id="tb_assumptions" onclick="showTab('assumptions')">Assumptions</button><button class="tb dev hidden" id="tb_internal" onclick="showTab('internal')">Internal Pricing</button>
+</div>
+<div class="tp on" id="tp_calc">
+<div class="wrap"><div id="landingView"><div class="landing-hero"><div style="font-size:11px;letter-spacing:3px;text-transform:uppercase;color:rgba(240,180,41,0.7);margin-bottom:8px">INHABIT Mobile</div><div style="font-size:24px;font-weight:700;letter-spacing:1px;color:#fff;margin-bottom:6px">Energy eXchange Place</div><div style="font-size:13px;color:rgba(255,255,255,0.65);margin-bottom:10px;letter-spacing:0.5px">Places for people to live, work &amp; play.</div><div style="font-size:12px;color:rgba(255,255,255,0.45);max-width:560px;margin:0 auto 14px;line-height:1.6">Habitable places + energy independence = shared abundance. A new unit of mobile infrastructure that generates power, creates place, and unlocks revenue.</div><div style="font-size:11px;letter-spacing:2px;color:rgba(240,180,41,0.5);text-transform:uppercase">E &times; P = A &nbsp;&middot;&nbsp; Energy &times; Place = Abundance</div></div><p class="app-section-lbl" style="margin-bottom:6px">Five market applications &mdash; select the one closest to your opportunity. Each opens a tailored dashboard with pre-loaded assumptions you can adjust. Or tap <strong>Custom Deployment</strong> to start from a blank canvas.</p><p style="font-size:11px;color:var(--ink3);margin-bottom:14px">Every setting is a starting point &mdash; adjust configuration, equipment, and revenue assumptions to match your exact site, scale, and ambition.</p><div class="app-cards-grid" id="appCardsGrid"></div></div><div id="dashView" class="hidden"><div class="dash-back" onclick="backToLanding()">
+ &#8592; &nbsp; All applications
+ </div><div class="dash-app-lbl" id="dashAppLabel">--</div><div id="dashTagline" style="font-size:13px;color:var(--teal);font-weight:600;margin-bottom:2px"></div><div id="dashPersona" style="font-size:11px;color:var(--ink3);margin-bottom:10px"></div><div id="dashPromptBanner" style="display:none;background:linear-gradient(135deg,rgba(26,58,92,0.05),rgba(13,122,138,0.08));border:1px solid rgba(13,122,138,0.2);border-left:4px solid var(--teal);border-radius:4px;padding:10px 14px;margin-bottom:14px;font-size:12.5px;color:var(--ink2);line-height:1.6"></div><div class="dash-app-sub">Your starting configuration is pre-loaded. All categories are collapsed &mdash; open each one to explore and customise.</div><div id="appExecSummary" style="display:none;background:linear-gradient(135deg,#f7f9fc,#fff);border:1px solid var(--rule);border-radius:var(--r);padding:14px 16px;margin-bottom:14px"><div style="font-size:9.5px;letter-spacing:1.5px;text-transform:uppercase;color:var(--teal);font-weight:700;margin-bottom:6px">The opportunity</div><div id="appExecText" style="font-size:12.5px;color:var(--ink2);line-height:1.65"></div></div><div style="background:#fff;border:1px solid var(--rule);border-radius:var(--r);padding:14px 16px;margin-bottom:16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px" id="stepGuide"><div style="display:flex;gap:10px;align-items:flex-start"><div style="width:22px;height:22px;border-radius:50%;background:var(--c-place);color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0">1</div><div><div style="font-size:11px;font-weight:700;color:var(--navy)">Your Place</div><div style="font-size:11px;color:var(--ink3);margin-top:2px">Select how many cells or nodes, your enclosure system, and fit-out.</div></div></div><div style="display:flex;gap:10px;align-items:flex-start"><div style="width:22px;height:22px;border-radius:50%;background:var(--c-exch);color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0">2</div><div><div style="font-size:11px;font-weight:700;color:var(--navy)">Energy Exchange</div><div style="font-size:11px;color:var(--ink3);margin-top:2px">Select your EV charging, battery storage, inverters, and any battery swap equipment.</div></div></div><div style="display:flex;gap:10px;align-items:flex-start"><div style="width:22px;height:22px;border-radius:50%;background:var(--c-mkt);color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0">3</div><div><div style="font-size:11px;font-weight:700;color:var(--navy)">Marketplace &amp; Appliances</div><div style="font-size:11px;color:var(--ink3);margin-top:2px">Add human-use appliances, vending, AV, welfare, and catering equipment.</div></div></div><div style="display:flex;gap:10px;align-items:flex-start"><div style="width:22px;height:22px;border-radius:50%;background:var(--c-rev);color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0">&#8594;</div><div><div style="font-size:11px;font-weight:700;color:var(--navy)">Results update live</div><div style="font-size:11px;color:var(--ink3);margin-top:2px">CapEx, payback, diesel offset, and all revenue streams update instantly as you configure.</div></div></div></div><div class="dash-grid"><div><div class="cats-two-col" id="catsGrid"><div id="leftCats"><div class="cat-block place" id="cat_place"><div class="cat-hdr" onclick="toggleCat('cat_place')"><div class="cat-hdr-left"><div class="cat-dot"></div><span class="cat-name">Your Place</span><span class="cat-tag" style="background:rgba(107,92,231,0.12);color:var(--c-place)">Architecture</span><span id="place_cat_count" style="font-size:9px;color:var(--c-place);margin-left:6px"></span></div><span class="cat-chevron" id="chev_cat_place">+</span></div><div class="cat-body" id="body_cat_place"><div class="field"><label>INHABIT configuration</label><select id="configuration" onchange="onConfig()"></select><div class="hint" id="configHint">Cell = 2 Buggies. Node = 2 Cells + courtyard.</div></div><div class="field"><label>Buggy chassis</label><select id="chassisType" onchange="onChassisChange()"></select><div id="chassis_context" style="font-size:11px;color:var(--ink3);margin-top:4px;line-height:1.5;padding:6px 8px;background:rgba(107,92,231,0.04);border-radius:3px;display:none"></div></div><div class="field"><label>Enclosure</label><select id="enclosurePack" onchange="onEncChange()"></select><div id="enc_context" style="font-size:11px;color:var(--ink3);margin-top:4px;line-height:1.5;padding:6px 8px;background:rgba(107,92,231,0.04);border-radius:3px;display:none"></div></div><div class="field"><label>Fixtures, furniture &amp; fittings</label><select id="fffPack" onchange="onFffChange()"></select><div id="fff_context" style="font-size:11px;color:var(--ink3);margin-top:4px;line-height:1.5;padding:6px 8px;background:rgba(107,92,231,0.04);border-radius:3px;display:none"></div></div><div class="field hidden" id="leanToField"><label>Lean-to add-on wings (x10kW each)</label><input type="number" id="leanToWings" min="0" max="20" value="0" oninput="recompute()"><div class="hint">Remote / off-public sites only.</div></div><div style="background:rgba(107,92,231,0.06);border:1px solid rgba(107,92,231,0.2);border-radius:4px;padding:10px;margin-top:10px"><div style="font-size:9px;letter-spacing:1.5px;text-transform:uppercase;font-weight:700;color:var(--c-place);margin-bottom:6px">Place subtotal</div><div style="font-size:11.5px;color:var(--ink2);line-height:2"><div style="display:flex;justify-content:space-between"><span>Chassis + PV kit</span><strong id="sub_kit" style="color:var(--c-place)">--</strong></div><div style="display:flex;justify-content:space-between"><span>Enclosure</span><strong id="sub_enc" style="color:var(--c-place)">--</strong></div><div style="display:flex;justify-content:space-between"><span>FFF</span><strong id="sub_fff" style="color:var(--c-place)">--</strong></div><div style="display:flex;justify-content:space-between;border-top:1px solid rgba(107,92,231,0.2);padding-top:5px;margin-top:4px"><span style="font-weight:700">Place total</span><strong id="sub_place_total" style="color:var(--c-place);font-size:13px">--</strong></div></div><div id="enc_upgrade_warn"></div><div id="rev_opportunity_prompt" style="background:#f0faf4;border:1px solid #b7dfc9;border-left:3px solid var(--c-rev);border-radius:4px;padding:12px;margin-top:8px;display:none"></div></div></div></div><div class="cat-block t1" id="cat_t1"><div class="cat-hdr" onclick="toggleCat('cat_t1')"><div class="cat-hdr-left"><div class="cat-dot"></div><span class="cat-name">Energy Exchange</span><span class="cat-tag" style="background:rgba(124,181,24,0.12);color:var(--c-exch)">Electron to electron</span></div><span class="cat-chevron" id="chev_cat_t1">+</span></div><div class="cat-body" id="body_cat_t1"><div class="sub-section gen" id="sub_gen"><div class="sub-hdr" onclick="toggleSub('sub_gen')"><div style="display:flex;align-items:center;gap:8px"><div style="width:8px;height:8px;border-radius:2px;background:var(--c-gen);flex-shrink:0"></div><span>Generate</span><span style="font-size:9px;color:rgba(146,64,14,0.7)">Solar PV</span></div><span id="chev_sub_gen" style="font-size:14px;opacity:.5">&#8722;</span></div><div class="sub-body" id="body_sub_gen"><div class="field"><label>PV baseline (from config)</label><input id="pvBaseline" readonly><div class="hint" id="pvConfigHint" style="color:var(--c-exch);font-weight:600"></div></div><div class="field"><label>Need more solar? Scale up</label><select id="pvMultiplier" onchange="onPvScale()"><option value="1" selected>1x -- default (from config)</option><option value="2">2x -- double (adds a Node equivalent)</option><option value="3">3x</option><option value="0.5">0.5x -- half (add lean-to wings instead)</option></select><div class="hint" id="pvScaleHint"></div></div><div class="field"><label>Total PV capacity</label><input id="pvTotal" readonly style="color:var(--c-gen)"></div><div class="field"><label>Est. daily generation</label><input id="pvDailyGen" readonly><div class="hint">kWh/day based on yield region</div></div><div class="field"><label>Solar yield region</label><select id="solarYield" onchange="recompute()"></select></div></div></div><div class="sub-section store" id="sub_store"><div class="sub-hdr" onclick="toggleSub('sub_store')"><div style="display:flex;align-items:center;gap:8px"><div style="width:8px;height:8px;border-radius:2px;background:var(--c-store);flex-shrink:0"></div><span>Store</span><span style="font-size:9px;color:rgba(192,57,106,0.6)">Battery / ESS</span></div><span id="chev_sub_store" style="font-size:14px;opacity:.5">&#8722;</span></div><div class="sub-body" id="body_sub_store"><div class="field"><label>ESS product</label><select id="essPreset" onchange="onEssPreset()"></select></div><div class="field"><label>Number of ESS units</label><select id="essCount" onchange="recompute()"></select><div class="hint" id="essCountHint">Max 4 units</div></div><div class="field"><label>Cost per unit ($)</label><input type="number" id="essCostUnit" min="0" step="500" oninput="recompute()"><div class="hint">Auto-filled. Override anytime.</div></div><div class="field"><label>Total capacity (kWh)</label><input id="totalEssKwh" readonly style="color:var(--c-store)"></div><div class="field"><label>Total ESS cost ($)</label><input id="totalEssCost" readonly style="color:var(--c-store)"></div><div style="background:rgba(192,57,106,0.05);border:1px solid rgba(192,57,106,0.15);border-radius:4px;padding:8px;margin-top:6px"><div style="display:flex;justify-content:space-between;font-size:11.5px"><span style="color:var(--ink3)">ESS subtotal</span><strong id="sub_ess_total" style="color:var(--c-store)">--</strong></div></div></div></div><div class="sub-section dist" id="sub_dist"><div class="sub-hdr" onclick="toggleSub('sub_dist')"><div style="display:flex;align-items:center;gap:8px"><div style="width:8px;height:8px;border-radius:2px;background:var(--c-dist);flex-shrink:0"></div><span>Distribute</span><span style="font-size:9px;color:rgba(13,122,138,0.7)">EMS / Inverters / Grid</span></div><span id="chev_sub_dist" style="font-size:14px;opacity:.5">+</span></div><div class="sub-body closed" id="body_sub_dist"><div class="field"><label>EMS / OS platform</label><select id="emsPlatform" onchange="recompute()"><option value="noodoe">Noodoe OS (preferred)</option><option value="schneider">Schneider EcoStruxure</option><option value="solaredge">SolarEdge Energy Hub</option><option value="custom">Custom / Open-source</option><option value="none">Developer supplied</option></select></div><div class="field"><label>EMS annual licence ($/yr)</label><input type="number" id="emsLicence" min="0" step="100" value="2400" oninput="recompute()"></div><div class="sec-lbl" style="margin-top:10px">Inverters &amp; BOS</div><div class="cl" id="inverterList"></div><div class="sec-lbl" style="margin-top:10px">Additional battery modules</div><div class="cl" id="batteryModList"></div><div class="field" style="margin-top:10px"><label>BOS &amp; integration ($)</label><input type="number" id="bosIntegration" min="0" step="1000" value="35000" oninput="recompute()"><div class="hint">Wiring, switchgear, commissioning.</div></div><div class="field"><label>Diesel / grid rate</label><select id="dieselRate" onchange="onDieselRate()"></select></div><div class="field hidden" id="dieselCustomField"><label>Custom rate ($/kWh)</label><input type="number" id="dieselCustom" min="0.05" max="2" step="0.01" value="0.50" oninput="recompute()"></div></div></div><div class="sub-section exch" id="sub_exch"><div class="sub-hdr" onclick="toggleSub('sub_exch')"><div style="display:flex;align-items:center;gap:8px"><div style="width:8px;height:8px;border-radius:2px;background:var(--c-exch);flex-shrink:0"></div><span>Exchange</span><span style="font-size:9px;color:rgba(124,181,24,0.8)">EV charging / Battery swap / Tools</span></div><span id="chev_sub_exch" style="font-size:14px;opacity:.5">+</span></div><div class="sub-body closed" id="body_sub_exch"><div class="cl" id="eeeType1List"></div><div style="background:rgba(124,181,24,0.06);border:1px solid rgba(124,181,24,0.2);border-radius:4px;padding:8px;margin-top:8px"><div style="display:flex;justify-content:space-between;font-size:11.5px"><span style="color:var(--ink3)">EV/Charging equipment</span><strong id="sub_t1_total" style="color:var(--c-exch)">--</strong></div></div></div></div></div></div></div><div id="rightCats"><div class="cat-block t2" id="cat_t2"><div class="cat-hdr" onclick="toggleCat('cat_t2')"><div class="cat-hdr-left"><div class="cat-dot"></div><span class="cat-name">Marketplace &amp; Human use</span><span class="cat-tag" style="background:rgba(26,138,110,0.1);color:var(--c-mkt)">Electrons to work</span></div><span class="cat-chevron" id="chev_cat_t2">+</span></div><div class="cat-body closed" id="body_cat_t2"><div id="pumpSubSection" style="display:none;background:rgba(13,122,138,0.04);border:1px solid rgba(13,122,138,0.15);border-radius:4px;padding:10px;margin-bottom:8px"><div style="font-size:9.5px;letter-spacing:1.5px;text-transform:uppercase;font-weight:700;color:var(--c-dist);margin-bottom:8px">Pump configuration</div><div class="field" style="margin-bottom:8px"><label>Pump preset</label><select id="pumpPreset" onchange="onPumpPreset()"></select></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><div class="field" style="margin-bottom:0"><label>Pump kW <span style="font-weight:400;font-size:9px">(override)</span></label><input type="number" id="pumpKw" min="0" max="5000" value="28" oninput="recompute()"></div><div class="field" style="margin-bottom:0"><label>Hours / day</label><select id="pumpHours" onchange="recompute()"><option value="8">8 hrs</option><option value="16">16 hrs</option><option value="24" selected>24 hrs</option></select></div></div><div class="field" style="margin-top:8px;margin-bottom:0"><label>Pump kWh / day</label><input id="primeTotalKwh" readonly style="color:var(--c-dist);font-weight:700"></div></div><div class="cl" id="eeeType2List"></div><div class="sec-lbl" style="margin-top:12px">Events / Tailgate pack</div><div style="font-size:11.5px;color:var(--ink3);margin-bottom:8px;line-height:1.5">Sporting events, parking lots, festivals. Food, drinks, charging. Gross margin 55-70%.</div><div class="cl" id="tailgateList"></div><div style="background:rgba(26,138,110,0.06);border:1px solid rgba(26,138,110,0.2);border-radius:4px;padding:8px;margin-top:10px"><div style="display:flex;justify-content:space-between;font-size:11.5px"><span style="color:var(--ink3)">Marketplace equipment</span><strong id="sub_t2_total" style="color:var(--c-mkt)">--</strong></div></div></div></div></div><div><div class="cat-block rev" id="cat_rev"><div class="cat-hdr" onclick="toggleCat('cat_rev')"><div class="cat-hdr-left"><div class="cat-dot"></div><span class="cat-name">Revenue streams</span><span id="revBadge" class="hidden" style="font-size:9px;background:var(--c-rev);color:#fff;padding:2px 7px;border-radius:10px;margin-left:8px;letter-spacing:1px">ACTIVE</span></div><span class="cat-chevron" id="chev_cat_rev">+</span></div><div class="cat-body closed" id="body_cat_rev"><div class="rcard on" id="rev_card_stalls"><div class="rcard-t">Market / Space rental</div><div class="field"><label>Rentable stalls</label><input type="number" id="rev_stall_count" min="0" max="50" value="0" oninput="recompute()"></div><div class="field"><label>Daily rate / stall ($)</label><input type="number" id="rev_stall_daily" min="0" max="500" step="5" value="120" oninput="recompute()"><div class="hint">Weekend market $80-200.</div></div><div class="rcard-res" id="rev_stall_result">$0/yr</div></div><div class="rcard" id="rev_card_ev"><div class="rcard-t">EV / Fleet charging</div><div class="field"><label>Chargers active</label><input type="number" id="rev_ev_count" min="0" max="50" value="2" oninput="recompute()"></div><div class="field"><label>Sessions / charger / day</label><input type="number" id="rev_ev_sessions" min="0" max="50" step="0.5" value="4" oninput="recompute()"><div class="hint">Urban 6-8. Remote 1-2.</div></div><div class="field"><label>kWh / session</label><input type="number" id="rev_ev_kwh_session" min="1" max="100" value="18" oninput="recompute()"></div><div class="field"><label>Rate ($/kWh)</label><input type="number" id="rev_ev_rate" min="0.05" max="1.50" step="0.01" value="0.35" oninput="recompute()"></div><div class="rcard-res" id="rev_ev_result">$0/yr</div></div><div class="rcard" id="rev_card_ebike"><div class="rcard-t">e-Bike / e-Scooter charging</div><div class="field"><label>Rate / charge ($)</label><input type="number" id="rev_ebike_rate" min="0.50" max="15" step="0.50" value="3.00" oninput="recompute()"><div class="hint">$2-5 typical.</div></div><div class="field"><label>Sessions / day</label><input type="number" id="rev_ebike_sessions" min="0" max="200" value="12" oninput="recompute()"></div><div class="rcard-res" id="rev_ebike_result">$0/yr</div></div><div class="rcard" id="rev_card_swap"><div class="rcard-t">Battery swap station (Ionic / Noodoe)</div><div class="rcard-note">10-pack rotation. NUDU/Gogoro precedent.</div><div class="field"><label>Model</label><select id="rev_swap_model" onchange="recompute()"><option value="swap" selected>Per-swap fee</option><option value="subscription">Monthly subscription</option><option value="hybrid">Hybrid</option></select></div><div id="rev_swap_sess"><div class="field"><label>Swaps / day</label><input type="number" id="rev_swap_daily" min="0" max="300" value="15" oninput="recompute()"></div><div class="field"><label>Fee / swap ($)</label><input type="number" id="rev_swap_fee" min="0" max="50" step="0.5" value="9" oninput="recompute()"></div></div><div id="rev_swap_sub" class="hidden"><div class="field"><label>Subscribers</label><input type="number" id="rev_swap_subs" min="0" max="500" value="20" oninput="recompute()"></div><div class="field"><label>Monthly fee / vehicle ($)</label><input type="number" id="rev_swap_sub_fee" min="0" max="500" step="10" value="120" oninput="recompute()"></div></div><div class="rcard-res" id="rev_swap_result">$0/yr</div></div><div class="rcard" id="rev_card_ego"><div class="rcard-t">Tool charging rental</div><div class="field"><label>Rate ($/slot/day)</label><input type="number" id="rev_ego_rate" min="0" max="50" value="8" oninput="recompute()"><div class="hint">Often bundled in site welfare contract.</div></div><div class="field"><label>Active slots / day</label><input type="number" id="rev_ego_slots" min="0" max="4" value="3" oninput="recompute()"></div><div class="rcard-res" id="rev_ego_result">$0/yr</div></div><div class="rcard" id="rev_card_constr"><div class="rcard-t">Construction battery charging</div><div class="field"><label>Fee ($/slot/day)</label><input type="number" id="rev_constr_rate" min="0" max="100" step="5" value="25" oninput="recompute()"></div><div class="field"><label>Active slots / day</label><input type="number" id="rev_constr_slots" min="0" max="2" value="2" oninput="recompute()"></div><div class="rcard-res" id="rev_constr_result">$0/yr</div></div><div class="rcard" id="rev_card_scada"><div class="rcard-t">Monitoring-as-a-Service</div><div class="rcard-note">Remote visibility + alerts. $200-600/mo. Bundle into O&amp;M. Enables carbon credit verification.</div><div class="field"><label>Monthly fee ($)</label><input type="number" id="rev_scada_monthly" min="0" max="2000" step="50" value="350" oninput="recompute()"></div><div class="rcard-res" id="rev_scada_result">$0/yr</div></div><div class="rcard" id="rev_card_vend"><div class="rcard-t">Vending / Coffee</div><div class="field"><label>Units active</label><input type="number" id="rev_vend_count" min="0" max="20" value="1" oninput="recompute()"></div><div class="field"><label>Revenue / unit / day ($)</label><input type="number" id="rev_vend_daily" min="0" max="500" step="5" value="80" oninput="recompute()"><div class="hint">Coffee-heavy $120-180.</div></div><div class="rcard-res" id="rev_vend_result">$0/yr</div></div><div class="rcard" id="rev_card_tailgate"><div class="rcard-t">Events / Tailgate</div><div class="rcard-note">200 people x $25 x 65% margin = $3,250/event.</div><div class="field"><label>Events / year</label><input type="number" id="rev_tg_events" min="0" max="365" value="20" oninput="recompute()"></div><div class="field"><label>Avg attendance</label><input type="number" id="rev_tg_attend" min="0" max="10000" step="10" value="150" oninput="recompute()"></div><div class="field"><label>Avg spend / person ($)</label><input type="number" id="rev_tg_spend" min="0" max="200" step="5" value="22" oninput="recompute()"></div><div class="field"><label>Gross margin (%)</label><input type="number" id="rev_tg_margin" min="0" max="100" step="5" value="62" oninput="recompute()"></div><div class="rcard-res" id="rev_tg_result">$0/yr</div></div><div style="background:#e8f4e8;border:1px solid #b7dfc9;border-radius:4px;padding:10px;margin-top:8px"><div style="font-size:9.5px;letter-spacing:1.5px;text-transform:uppercase;font-weight:700;color:var(--c-rev);margin-bottom:6px">Utilisation</div><div class="field" style="margin-bottom:0"><label>Operating days / year</label><input type="number" id="rev_days_year" min="1" max="365" value="300" oninput="recompute()"><div class="hint">Continuous pump=365. Seasonal=120-200.</div></div></div></div></div></div><div class="results" id="resultsPanel"><div class="rt">Project economics</div><div class="rsub" id="resSub">Your Place</div><div class="kpi"><div class="kpi-n">1</div><div class="kpi-lbl">Total CapEx</div><div class="kpi-val gold" id="r_capex">--</div><div class="kpi-note" id="r_capex_note">INHABIT + Dev scope</div></div><hr class="rr"><div class="kpi"><div class="kpi-n">2</div><div class="kpi-lbl">Annual offset vs diesel</div><div class="kpi-val teal" id="r_offset">--</div><div class="kpi-note">$/yr energy cost avoided</div></div><div class="kpi"><div class="kpi-n">3</div><div class="kpi-lbl">Simple payback</div><div class="kpi-val" id="r_payback">--</div><div class="kpi-note">yrs pre-incentive</div></div><div class="kpi"><div class="kpi-lbl">20-yr savings</div><div class="kpi-val teal" id="r_20yr">--</div></div><hr class="rr"><div style="font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,0.35);margin-bottom:5px">Revenue streams</div><div class="rev-stk" id="revStack"><div class="rrow" style="color:rgba(255,255,255,0.25);font-style:italic">No revenue streams active</div></div><div class="kpi" style="margin-top:8px"><div class="kpi-lbl" style="color:#6ee7b7">Annual revenue</div><div class="kpi-val grn" id="r_rev">--</div></div><div class="kpi"><div class="kpi-lbl" style="color:#6ee7b7">Payback with revenue</div><div class="kpi-val grn" id="r_pb_rev">--</div><div class="kpi-note">yrs combined</div></div><div class="kpi"><div class="kpi-lbl" style="color:#6ee7b7">20-yr revenue stack</div><div class="kpi-val grn" id="r_rev20">--</div></div><hr class="rr"><div style="font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,0.35);margin-bottom:6px">CapEx composition</div><div class="bar"><span id="bar_kit" style="background:var(--c-gen);flex:34"></span><span id="bar_ess" style="background:var(--c-store);flex:15"></span><span id="bar_bos" style="background:var(--c-dist);flex:40"></span><span id="bar_fff" style="background:var(--c-place);flex:11"></span></div><div class="bleg"><div class="bl"><div class="bldot" style="background:var(--c-gen)"></div><span id="bl_kit">Kit --</span></div><div class="bl"><div class="bldot" style="background:var(--c-store)"></div><span id="bl_ess">ESS --</span></div><div class="bl"><div class="bldot" style="background:var(--c-dist)"></div><span id="bl_bos">BOS --</span></div><div class="bl"><div class="bldot" style="background:var(--c-place)"></div><span id="bl_fff">FFF --</span></div></div><div id="devIntRes" class="int-sec hidden"><div class="int-lbl">Internal detail</div><div class="int-row">Kit list: <b id="r_kitlist">--</b></div><div class="int-row">Volume disc: <b id="r_disc">--</b></div><div class="int-row">Kit net: <b id="r_kitnet">--</b></div><div class="int-row">Margin: <b>32%</b></div></div><button class="btn-r" onclick="recompute()">Recalculate</button><div id="assetDescription" style="display:none;margin-top:12px;background:rgba(255,255,255,0.06);border-radius:4px;padding:12px;font-size:11.5px;line-height:1.6;color:rgba(255,255,255,0.7)"><div style="font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:6px;font-weight:700">What you are building</div><div id="assetDescText"></div></div></div></div></div>
+</div>
+</div>
+<div class="tp" id="tp_plans"><div class="wrap"><h2 class="pg-title">Plan configurations</h2><p class="pg-sub">Standard ExP deployments. PV figures = primary wings only.</p><div class="plans-grid" id="plansGrid"></div><div class="eq-box" style="margin-top:24px"><div class="eq-main">E x P = A</div><div class="eq-sub">Energy x Place = Abundance</div></div>
+</div></div>
+<div class="tp" id="tp_product"><div class="wrap"><div style="background:var(--navy2);color:#fff;border-radius:var(--r);padding:20px 20px 14px;margin-bottom:20px"><div style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:rgba(240,180,41,0.7);margin-bottom:6px">INHABIT Mobile</div><div style="font-size:20px;font-weight:700;color:#fff;margin-bottom:4px">Energy eXchange Place -- Product Catalogue</div><div style="font-size:12px;color:rgba(255,255,255,0.55)">Modular deployable energy + place infrastructure. PV + ESS + EEE + Place = ExP.</div></div><div id="productCats"><div class="prod-cat-block" id="prodcat_inv"><div class="prod-cat-hdr" onclick="toggleProdCat('prodcat_inv')" style="border-bottom-color:var(--c-dist)"><div style="display:flex;align-items:center;gap:8px"><div style="width:10px;height:10px;border-radius:2px;background:var(--c-dist)"></div><span>Inverters &amp; Power Conversion</span></div><span class="prod-cat-chev" id="chev_prodcat_inv">+</span></div><div class="prod-cat-body closed" id="body_prodcat_inv"><div class="psheet-grid" id="priceSheetGrid"></div></div></div><div class="prod-cat-block" id="prodcat_ess"><div class="prod-cat-hdr" onclick="toggleProdCat('prodcat_ess')" style="border-bottom-color:var(--c-store)"><div style="display:flex;align-items:center;gap:8px"><div style="width:10px;height:10px;border-radius:2px;background:var(--c-store)"></div><span>Energy Storage (ESS / Battery)</span></div><span class="prod-cat-chev" id="chev_prodcat_ess">+</span></div><div class="prod-cat-body closed" id="body_prodcat_ess"><div class="psheet-grid" id="essGrid"></div></div></div><div class="prod-cat-block" id="prodcat_ev"><div class="prod-cat-hdr" onclick="toggleProdCat('prodcat_ev')" style="border-bottom-color:var(--c-exch)"><div style="display:flex;align-items:center;gap:8px"><div style="width:10px;height:10px;border-radius:2px;background:var(--c-exch)"></div><span>EV Charging &amp; Battery Swap</span></div><span class="prod-cat-chev" id="chev_prodcat_ev">+</span></div><div class="prod-cat-body closed" id="body_prodcat_ev"><div class="psheet-grid" id="eeeT1Grid"></div></div></div><div class="prod-cat-block" id="prodcat_t2"><div class="prod-cat-hdr" onclick="toggleProdCat('prodcat_t2')" style="border-bottom-color:var(--c-mkt)"><div style="display:flex;align-items:center;gap:8px"><div style="width:10px;height:10px;border-radius:2px;background:var(--c-mkt)"></div><span>Appliances &amp; Marketplace Equipment</span></div><span class="prod-cat-chev" id="chev_prodcat_t2">+</span></div><div class="prod-cat-body closed" id="body_prodcat_t2"><div class="psheet-grid" id="eeeT2Grid"></div></div></div><div class="prod-cat-block" id="prodcat_place"><div class="prod-cat-hdr" onclick="toggleProdCat('prodcat_place')" style="border-bottom-color:var(--c-place)"><div style="display:flex;align-items:center;gap:8px"><div style="width:10px;height:10px;border-radius:2px;background:var(--c-place)"></div><span>Enclosure &amp; Fit-Out (Place Layer)</span></div><span class="prod-cat-chev" id="chev_prodcat_place">+</span></div><div class="prod-cat-body closed" id="body_prodcat_place"><div class="psheet-grid" id="placeGrid"></div></div></div></div>
+</div></div>
+<div class="tp" id="tp_assumptions"><div class="wrap">
+<h2 style="color:var(--navy);margin-bottom:4px">Assumptions</h2>
+<p style="color:#718096;font-size:13px;margin-bottom:16px">Key financial and technical assumptions driving the calculator.</p>
+<table style="width:100%;border-collapse:collapse;font-size:12px">
+<thead><tr><th style="background:#f4f6f9;padding:8px 12px;text-align:left;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:#1A3A5C;border-bottom:2px solid #e2e8f0">Parameter</th><th style="background:#f4f6f9;padding:8px 12px;text-align:left;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:#1A3A5C;border-bottom:2px solid #e2e8f0">Value</th><th style="background:#f4f6f9;padding:8px 12px;text-align:left;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:#1A3A5C;border-bottom:2px solid #e2e8f0">Source</th></tr></thead>
+<tbody>
+<tr><td style="padding:7px 12px;border-bottom:1px solid #e2e8f0;font-weight:700;color:#1A3A5C">PV yield -- Southern USA</td><td style="padding:7px 12px;border-bottom:1px solid #e2e8f0;color:#0D7A8A;font-weight:600">5.0 kWh/kW/day</td><td style="padding:7px 12px;border-bottom:1px solid #e2e8f0;color:#718096">NREL PVWatts annual avg</td></tr>
+<tr><td style="padding:7px 12px;border-bottom:1px solid #e2e8f0;font-weight:700;color:#1A3A5C">PV modules</td><td style="padding:7px 12px;border-bottom:1px solid #e2e8f0;color:#0D7A8A;font-weight:600">$0.40/W</td><td style="padding:7px 12px;border-bottom:1px solid #e2e8f0;color:#718096">2026 spot, tier-1 bifacial</td></tr>
+<tr><td style="padding:7px 12px;border-bottom:1px solid #e2e8f0;font-weight:700;color:#1A3A5C">Pylontech Force H2</td><td style="padding:7px 12px;border-bottom:1px solid #e2e8f0;color:#0D7A8A;font-weight:600">$37,500</td><td style="padding:7px 12px;border-bottom:1px solid #e2e8f0;color:#718096">US distributor 2026. 25kW/96kWh.</td></tr>
+<tr><td style="padding:7px 12px;border-bottom:1px solid #e2e8f0;font-weight:700;color:#1A3A5C">Diesel -- accessible remote</td><td style="padding:7px 12px;border-bottom:1px solid #e2e8f0;color:#0D7A8A;font-weight:600">$0.50/kWh</td><td style="padding:7px 12px;border-bottom:1px solid #e2e8f0;color:#718096">Fuel + genset hire + operator</td></tr>
+<tr><td style="padding:7px 12px;border-bottom:1px solid #e2e8f0;font-weight:700;color:#1A3A5C">L2 EV charge rate</td><td style="padding:7px 12px;border-bottom:1px solid #e2e8f0;color:#0D7A8A;font-weight:600">$0.35/kWh</td><td style="padding:7px 12px;border-bottom:1px solid #e2e8f0;color:#718096">NE corridor public L2 2025-26</td></tr>
+<tr><td style="padding:7px 12px;border-bottom:1px solid #e2e8f0;font-weight:700;color:#1A3A5C">Ionex swap fee</td><td style="padding:7px 12px;border-bottom:1px solid #e2e8f0;color:#0D7A8A;font-weight:600">$3.50/swap</td><td style="padding:7px 12px;border-bottom:1px solid #e2e8f0;color:#718096">Kymco Ionex benchmark</td></tr>
+<tr><td style="padding:7px 12px;border-bottom:1px solid #e2e8f0;font-weight:700;color:#1A3A5C">ITC base rate</td><td style="padding:7px 12px;border-bottom:1px solid #e2e8f0;color:#0D7A8A;font-weight:600">30%</td><td style="padding:7px 12px;border-bottom:1px solid #e2e8f0;color:#718096">IRA 2022 Sec 48</td></tr>
+<tr><td style="padding:7px 12px;border-bottom:1px solid #e2e8f0;font-weight:700;color:#1A3A5C">Kit price per Cell</td><td style="padding:7px 12px;border-bottom:1px solid #e2e8f0;color:#0D7A8A;font-weight:600">$50k (M chassis)</td><td style="padding:7px 12px;border-bottom:1px solid #e2e8f0;color:#718096">Margin included. UL=$28k, L=$42k, H=$75k.</td></tr>
+<tr><td style="padding:7px 12px;border-bottom:1px solid #e2e8f0;font-weight:700;color:#1A3A5C">Redeployability</td><td style="padding:7px 12px;border-bottom:1px solid #e2e8f0;color:#0D7A8A;font-weight:600">3x project life</td><td style="padding:7px 12px;border-bottom:1px solid #e2e8f0;color:#718096">Effective CapEx = total / sequential deployments</td></tr>
+<tr><td style="padding:7px 12px;border-bottom:1px solid #e2e8f0;font-weight:700;color:#1A3A5C">Annual opex (base)</td><td style="padding:7px 12px;border-bottom:1px solid #e2e8f0;color:#0D7A8A;font-weight:600">$10,000/yr</td><td style="padding:7px 12px;border-bottom:1px solid #e2e8f0;color:#718096">OS $3.6k + connectivity $1.2k + insurance $2.4k + upkeep $2.8k</td></tr>
+</tbody></table>
+<div style="border-left:4px solid #F0B429;padding:10px 14px;background:#fff;border-radius:0 6px 6px 0;margin-top:14px;font-size:12px;color:#4a5568;line-height:1.6;font-style:italic">Full assumption sourcing and revenue model benchmarks are in the INHABIT ExP Master Excel workbook -- download from the configurator.</div>
+</div></div>
+<div class="tp" id="tp_internal"><div class="wrap"><div id="gateWrap" class="gate-wrap"><h2 style="color:var(--navy)">Internal pricing</h2><p style="color:var(--ink3);max-width:280px">Enter access code to unlock volume discount waterfall and fabrication cost ladder.</p><input type="password" class="gate-input" id="gateInput" placeholder="Access code" onkeydown="if(event.key==='Enter')checkGate()"><button class="gate-btn" onclick="checkGate()">Unlock</button><div class="gate-err hidden" id="gateError">Incorrect code.</div></div><div class="hidden" id="internalContent"><h2 style="color:var(--navy);margin-bottom:14px">Volume discount ladder</h2><table class="assump-table" id="kitTable"><thead><tr><th>Line item</th><th>Unit</th><th>List</th><th>Qty</th><th>List total</th><th>Disc</th><th>Net</th></tr></thead><tbody id="kitBody"></tbody><tfoot><tr><td colspan="4"><strong>INHABIT total (net)</strong></td><td id="ft_list">--</td><td>--</td><td id="ft_net">--</td></tr></tfoot></table></div>
+</div></div>
+<script>const DATA = {
+ solar_yield:[
+ {id:"sy_ne", label:"Northeast USA -- 3.8 kWh/kW/d",yield:3.8},
+ {id:"sy_se", label:"Southeast USA -- 4.5 kWh/kW/d",yield:4.5},
+ {id:"sy_south", label:"Southern USA -- 5.0 kWh/kW/d", yield:5.0},
+ {id:"sy_sw", label:"Southwest USA -- 5.5 kWh/kW/d",yield:5.5},
+ {id:"sy_carib", label:"Caribbean / Islands -- 5.8 kWh/kW/d",yield:5.8},
+ {id:"sy_ire", label:"Ireland / UK -- 2.8 kWh/kW/d", yield:2.8}
+ ],
+ diesel_rates:[
+ {id:"dr_grid", label:"Grid-connected -- $0.12/kWh", rate:0.12},
+ {id:"dr_access", label:"Accessible remote -- $0.50/kWh",rate:0.50},
+ {id:"dr_iso", label:"Isolated site -- $0.70/kWh", rate:0.70},
+ {id:"dr_island", label:"Island / USVI -- $0.38/kWh", rate:0.38},
+ {id:"dr_custom", label:"Custom -- enter manually", rate:null}
+ ],
+ pump_presets:[
+ {id:"pp_5_50", label:"5 cfs (2,244 GPM) 50 ft head", kw:28, kwh_day:672},
+ {id:"pp_5_100", label:"5 cfs (2,244 GPM) 100 ft head", kw:56, kwh_day:1344},
+ {id:"pp_20_50", label:"20 cfs (8,976 GPM) 50 ft head", kw:113,kwh_day:2712},
+ {id:"pp_20_100", label:"20 cfs (8,976 GPM) 100 ft head",kw:226,kwh_day:5424},
+ {id:"pp_custom", label:"Custom -- enter kW manually", kw:null,kwh_day:null}
+ ],
+ configurations:[
+ {id:"cfg_cell", label:"Cell -- 2 Buggies", pv_kw:20, max_ess:2, buggy_count:2},
+ {id:"cfg_node", label:"Node -- 2 Cells + courtyard", pv_kw:40, max_ess:4, buggy_count:4},
+ {id:"cfg_2node", label:"2 Nodes", pv_kw:80, max_ess:8, buggy_count:8},
+ {id:"cfg_5node", label:"5 Nodes", pv_kw:200,max_ess:20,buggy_count:20},
+ {id:"cfg_10node",label:"10 Nodes / Place", pv_kw:400,max_ess:40,buggy_count:40}
+ ],
+ chassis_types:[
+ {id:"ch_ul", label:"UL -- Ultra-Light (<750kg)", inhabit_kit_per_cell:28000, label_price:"$28k/Cell"},
+ {id:"ch_l", label:"L -- Light (road-legal)", inhabit_kit_per_cell:42000, label_price:"$42k/Cell"},
+ {id:"ch_m", label:"M -- Medium (on-site)", inhabit_kit_per_cell:50000, label_price:"$50k/Cell"},
+ {id:"ch_h", label:"H -- Heavy (road trailer)", inhabit_kit_per_cell:75000, label_price:"$75k/Cell"},
+ {id:"ch_max", label:"MAX -- Place", inhabit_kit_per_cell:100000, label_price:"$100k/Cell"}
+ ],
+ ess_products:[
+ {id:"ess_pylontech", label:"Pylontech Force H2 -- 25kW/96kWh (recommended base)",kw:25, kwh:96, price:37500, chassis:"M", note:"Rack-modular LFP. Default for M chassis."},
+ {id:"ess_pylon2x", label:"Pylontech 2x Force H2 -- 50kW/192kWh (full case)", kw:50, kwh:192,price:75000, chassis:"M", note:"2 stacks, 1 per Buggy. For Ionex + L2 combined load."},
+ {id:"ess_eg4_aio", label:"EG4 12kPV -- 12kW/60kWh all-in-one hybrid", kw:12, kwh:60, price:16500, chassis:"M", note:"Integrated inverter. No separate PCS needed."},
+ {id:"ess_eg4_wall", label:"EG4 PowerPro WallMount -- 19kW/14.3kWh", kw:19, kwh:14, price:6300, chassis:"M", note:"Stackable rack-mount. Lowest capex entry."},
+ {id:"ess_viridi", label:"Viridi Volta-XL -- 30kW/150kWh all-in-one", kw:30, kwh:150,price:72000, chassis:"M", note:"UL listed all-in-one. PCS integrated."},
+ {id:"ess_gsl", label:"GSL -- 80kW/160kWh (2x80kWh cabinets)", kw:80, kwh:160,price:49500, chassis:"M"},
+ {id:"ess_fortress", label:"Fortress eFlex -- 60kW/160kWh", kw:60, kwh:160,price:64000, chassis:"M"},
+ {id:"ess_cps", label:"CPS ES -- 125kW/261kWh", kw:125,kwh:261,price:90000, chassis:"M/MAX"},
+ {id:"ess_catl", label:"CATL EnerOne -- 125kW/250kWh (MAX chassis only)", kw:125,kwh:250,price:90000, chassis:"MAX"},
+ {id:"ess_sungrow", label:"Sungrow PowerStack -- 225kW/537kWh (MAX only)", kw:225,kwh:537,price:124000,chassis:"MAX"},
+ {id:"ess_uz_aio", label:"UZ Energy PMU -- 125kW/261kWh + Accumen AI EMS", kw:125,kwh:261,price:117500,chassis:"MAX"},
+ {id:"ess_custom", label:"Custom -- enter manually", kw:null,kwh:null,price:null,chassis:"any"}
+ ],
+ eee_type1:[
+ {id:"t1_noodoe_l2", label:"Noodoe L2 EV Charger (7.2kW, OCPP 2.0)", kw:7.2, kwh_day:18, price:3800, rev:"rev_card_ev"},
+ {id:"t1_l2", label:"L2 EV Charger -- generic (7.2kW)", kw:7.2, kwh_day:18, price:3200, rev:"rev_card_ev"},
+ {id:"t1_dcfc", label:"Noodoe DC Fast Charger (50kW, CCS/CHAdeMO)", kw:50, kwh_day:200,price:24000, rev:"rev_card_ev"},
+ {id:"t1_fleet", label:"Fleet charging hub (4x AC outlets, 22kW)", kw:22, kwh_day:88, price:8500, rev:"rev_card_ev"},
+ {id:"t1_ebike", label:"e-Bike / e-Scooter charging (8-slot)", kw:2, kwh_day:8, price:4500, rev:"rev_card_ebike"},
+ {id:"t1_swap_ionex", label:"Kymco Ionex 10-slot swap station (1.74kWh/slot)", kw:10, kwh_day:70, price:18000, rev:"rev_card_swap", note:"Noodoe OS native. $3.50/swap. 40 swaps/day full case."},
+ {id:"t1_swap_gogoro", label:"Gogoro Network swap station (10-slot)", kw:10, kwh_day:50, price:22000, rev:"rev_card_swap", note:"Gogoro two-wheeler network. Taiwan/SE Asia dominant."},
+ {id:"t1_swap_generic",label:"Generic battery swap station (10-pack)", kw:50, kwh_day:200,price:45000, rev:"rev_card_swap"},
+ {id:"t1_ego", label:"EGO / landscaper tool slots (4)", kw:1.5, kwh_day:6, price:1800, rev:"rev_card_ego"},
+ {id:"t1_constr_batt", label:"Construction machinery battery slots (2x)", kw:3, kwh_day:12, price:2400, rev:"rev_card_constr"}
+ ],
+ eee_type2:[
+ {id:"t2_pump", label:"Pump (water / fluid)", kw:28, kwh_day:0, price:0, rev:null, note:"kW set by pump preset"},
+ {id:"t2_scada", label:"SCADA / remote monitoring panel", kw:0.5, kwh_day:12, price:8500, rev:"rev_card_scada"},
+ {id:"t2_kitchen", label:"Site office kitchen", kw:2.5, kwh_day:5, price:6500, rev:null},
+ {id:"t2_lighting", label:"Lighting + comms (LED/5G/WiFi/CCTV)", kw:0.8, kwh_day:8, price:7200, rev:null},
+ {id:"t2_hvac", label:"Space heat / split AC", kw:1.5, kwh_day:15, price:9500, rev:null},
+ {id:"t2_security", label:"Security baseline", kw:0.4, kwh_day:4, price:4800, rev:null},
+ {id:"t2_vending", label:"Vending / coffee", kw:1.8, kwh_day:25, price:8000, rev:"rev_card_vend"},
+ {id:"t2_pos", label:"Market / POS terminal (3-stall)", kw:0.3, kwh_day:3, price:5500, rev:"rev_card_stalls"},
+ {id:"t2_av", label:"AV / sound system (outdoor)", kw:2.0, kwh_day:6, price:12000,rev:null},
+ {id:"t2_medical", label:"Medical / first aid station", kw:0.5, kwh_day:4, price:6000, rev:null},
+ {id:"t2_coldstore",label:"Cold store / walk-in fridge", kw:3.0, kwh_day:36, price:18000,rev:null},
+ {id:"t2_heatpump", label:"Heat pump (2-zone)", kw:4.0, kwh_day:24, price:14000,rev:null}
+ ],
+ tailgate:[
+ {id:"tg_keg", label:"Keg system + CO2 (2-tap)", kw:0.3,kwh_day:3, price:2800,rev:"rev_card_tailgate"},
+ {id:"tg_fridge", label:"Commercial drinks fridge (400L)", kw:0.4,kwh_day:10,price:3500,rev:"rev_card_tailgate"},
+ {id:"tg_hotfood", label:"Hot food station (hot dog + nachos)", kw:2.5,kwh_day:8, price:2200,rev:"rev_card_tailgate"},
+ {id:"tg_ice", label:"Ice maker + chest coolers", kw:1.2,kwh_day:10,price:1800,rev:null},
+ {id:"tg_freezer", label:"Chest freezer (200L)", kw:0.8,kwh_day:10,price:1200,rev:null},
+ {id:"tg_pos", label:"Cash/card POS terminal", kw:0.1,kwh_day:1, price:850, rev:"rev_card_stalls"},
+ {id:"tg_furniture",label:"Folding tables + chairs (20-person)", kw:0, kwh_day:0, price:1400,rev:null},
+ {id:"tg_light", label:"Event lighting (LED string + flood)", kw:1.0,kwh_day:6, price:1600,rev:null}
+ ],
+ enclosure_packs:[
+ {id:"enc_none",label:"None -- open frame only", price_per_buggy:0, sqm_per_buggy:0, context:"Equipment access and shade only. No weather protection.", rev_unlocks:[]},
+ {id:"enc_e1", label:"E1 -- Membrane / tensile shade", price_per_buggy:4500, sqm_per_buggy:18, context:"~18sqm shaded area per Buggy. Ideal for outdoor events, markets, EV charging bays, beer gardens. Rain and UV protection.", rev_unlocks:["ev","ebike","stalls","tailgate"]},
+ {id:"enc_e2", label:"E2 -- Polycarbonate glazed", price_per_buggy:7200, sqm_per_buggy:18, context:"~18sqm fully weatherproof translucent space per Buggy. Natural light. Year-round use. Ideal for pop-up cafe, market stall, site office, welfare unit.", rev_unlocks:["ev","ebike","stalls","tailgate","vend","scada"]},
+ {id:"enc_e3", label:"E3 -- Insulated sandwich panel", price_per_buggy:12500,sqm_per_buggy:18, context:"~18sqm thermally insulated habitable space per Buggy. Heatable, coolable. Medical, sleeping, premium hospitality, year-round operations.", rev_unlocks:["ev","ebike","stalls","tailgate","vend","scada","medical","housing"]}
+ ],
+ fff_packs:[
+ {id:"fff_none", label:"None", price_per_buggy:0, context:"Structure only. No fit-out.", rev_unlocks:[]},
+ {id:"fff_welfare",label:"Welfare basic", price_per_buggy:3800, context:"Tables, chairs, lockers, coat hooks. Site welfare. Basic comfort for workers.", rev_unlocks:[]},
+ {id:"fff_office", label:"Site office fit-out", price_per_buggy:8500, context:"Desk, shelving, whiteboards, ergonomic chairs. Remote working or site management.", rev_unlocks:["scada"]},
+ {id:"fff_hosp", label:"Hospitality / market", price_per_buggy:14000,context:"Bar counter, market shelving, display units, outdoor seating. Enables cafe, market stall, pop-up bar, vending.", rev_unlocks:["vend","stalls","tailgate"]},
+ {id:"fff_housing",label:"Habitation / sleeping", price_per_buggy:11000,context:"Folding beds, storage, privacy partition, reading lights. 1-2 person habitation. Seasonal worker housing or escape cabin.", rev_unlocks:["stalls"]},
+ {id:"fff_medical",label:"Medical / welfare premium", price_per_buggy:22000,context:"Examination table, clinical storage, privacy screens, clinical lighting. AED, O2. Medical or high-welfare applications.", rev_unlocks:["scada"]}
+ ],
+ price_sheet:[
+ {mfr:"UZ Energy", sku:"IG-16K-U", desc:"16kWh Outdoor IP65 Battery (Built-In Fire Extinguisher)",price:3299, cat:"ess"},
+ {mfr:"Sol-Ark", sku:"12K-2P", desc:"12kW LV Residential Hybrid Inverter", price:4250, cat:"inv"},
+ {mfr:"Sol-Ark", sku:"15K-2P", desc:"15kW LV Residential Hybrid Inverter", price:5250, cat:"inv"},
+ {mfr:"Sol-Ark", sku:"30K-3P-208V", desc:"30kW HV Commercial Hybrid Inverter", price:11250, cat:"inv"},
+ {mfr:"Sol-Ark", sku:"60K-3P-480V", desc:"60kW HV Commercial Hybrid Inverter", price:13750, cat:"inv"},
+ {mfr:"GSL Energy",sku:"BESS-R40K-R", desc:"IP55 40.96kWh Outdoor 208V HV Battery Cabinet", price:17750, cat:"ess"},
+ {mfr:"GSL Energy",sku:"BESS-R60K-R", desc:"IP55 61.44kWh Outdoor 480V HV Battery Cabinet", price:24750, cat:"ess"},
+ {mfr:"UZ Energy", sku:"PMU-A125K-261L-U", desc:"125kW/261kWh All-In-One Liquid-Cooled + Accumen AI EMS",price:117500,cat:"aio"}
+ ],
+ app_descriptions:{
+ smartcity: "You are looking at a new category of public infrastructure -- one that deploys in hours, not months. This ExP configuration transforms a park, plaza, transport hub, or campus corner into a shaded public oasis with EV charging, micromobility services, digital amenity, and resilient backup power. No excavation. No grid connection delay. No permanent construction. For city planners and infrastructure operators, each ExP unit is a productive, revenue-generating piece of public realm -- offsetting diesel generators, reducing operational carbon, and activating transitional urban space that currently sits idle. Two units interlocked create an inhabitable place. Adjust the configuration below to size it for your site.",
+ hospitality: "Your guests already expect sustainability. Now give them a destination. This ExP configuration deploys as a premium social courtyard -- a shaded outdoor venue with integrated EV charging, micro-retail, vending, and digital amenity that activates space that would otherwise remain passive. For hotels, resorts, festival operators, and venue managers, this is a new revenue-generating asset that pays for itself. It enhances guest satisfaction, strengthens ESG credentials, and operates fully off-grid or as a grid supplement. Redeployable at the end of a season or contract. Configure your hospitality ExP below.",
+ fleet: "Fleet electrification is accelerating -- the constraint is charging infrastructure. This ExP configuration deploys charging capacity where and when you need it, with zero civil works and no grid upgrade lead times. From single-unit EV top-up to multi-node depot clusters, it supports electric vans, last-mile delivery, and micromobility fleets backed by solar-charged battery storage. For transport and logistics operators, INHABIT turns charging from a fixed infrastructure cost into a flexible, redeployable asset that moves with your operations. Size your fleet charging hub below.",
+ retail: "Dead car parks and vacant forecourts are revenue opportunities waiting to be activated. This ExP configuration creates a deployable micro-retail environment -- a commercial courtyard with integrated vending, digital advertising, EV charging, and micro-retail capability generating $20-65k annually depending on configuration. Powered entirely by solar and storage. No grid connection. For retail operators, property developers, and commercial landlords, INHABIT transforms underutilised real estate into a self-powered commercial asset that deploys in a day. Build your retail ExP below.",
+ mobility: "Micromobility networks need infrastructure that communities actually want to live alongside. This ExP configuration becomes a mobility node -- a solar-powered, human-scaled hub that charges e-bikes, e-scooters, cargo bikes, and last-mile pods while providing wayfinding, micro-retail, and public realm activation simultaneously. No grid connection. Rapid deployment. For mobility operators, transit authorities, and urban developers, INHABIT accelerates micromobility adoption while creating the kind of place that makes streets better. Configure your mobility hub below.",
+ custom: "Tell us about your site and we will model the opportunity. This open canvas lets you build an ExP from first principles -- selecting your architecture, energy system, equipment, and revenue streams from scratch. No preset assumptions. The ExP is redeployable, modular, and scalable from a single Cell to a multi-Node village. Start with Your Place below."
+ },
+ app_presets:{
+ smartcity:{
+ label:"Smart City & Public Infrastructure", icon:"&#127961;",
+ tagline:"Transform transitional urban space into productive public realm.",
+ persona:"For city planners, municipal agencies, universities, and public infrastructure operators.",
+ cfg:"cfg_node", chassis:"ch_l", ess:"ess_fortress", enc:"enc_e2", fff:"fff_welfare",
+ t1:["t1_noodoe_l2","t1_ebike","t1_swap_ionex"],
+ t2:["t2_scada","t2_lighting","t2_security","t2_medical"],
+ tg:[], diesel:"dr_grid", solar:"sy_ne",
+ est_payback:"6-10", est_capex:340000, bar:[32,20,28,20],
+ prompt:"How many public spaces or transport hubs do you want to activate? Each Node creates one complete public oasis. Add EV and e-bike charging below to unlock recurring revenue.",
+ cta_checks:["t1_noodoe_l2","t1_ebike","t2_lighting"]
+ },
+ hospitality:{
+ label:"Hospitality & Events", icon:"&#127942;",
+ tagline:"A premium guest destination that pays for itself.",
+ persona:"For hotels, resorts, festival operators, and venue managers.",
+ cfg:"cfg_node", chassis:"ch_l", ess:"ess_fortress", enc:"enc_e2", fff:"fff_hosp",
+ t1:["t1_noodoe_l2","t1_ebike"],
+ t2:["t2_vending","t2_pos","t2_av","t2_lighting","t2_security"],
+ tg:[], diesel:"dr_access", solar:"sy_south",
+ est_payback:"3-5", est_capex:310000, bar:[28,20,24,28],
+ prompt:"Your social courtyard is pre-configured with EV charging, vending, and hospitality fit-out. Add the AV system and digital screens to maximise guest experience and per-visit spend.",
+ cta_checks:["t1_noodoe_l2","t2_vending","t2_av"]
+ },
+ fleet:{
+ label:"Fleet & Logistics", icon:"&#128666;",
+ tagline:"Charging infrastructure that moves with your operations.",
+ persona:"For fleet operators, logistics hubs, and last-mile delivery companies.",
+ cfg:"cfg_2node", chassis:"ch_m", ess:"ess_pylon2x", enc:"enc_none", fff:"fff_none",
+ t1:["t1_noodoe_l2","t1_fleet","t1_dcfc","t1_swap_ionex","t1_ego","t1_constr_batt"],
+ t2:["t2_scada","t2_lighting","t2_security"],
+ tg:[], diesel:"dr_access", solar:"sy_south",
+ est_payback:"3-6", est_capex:380000, bar:[35,32,28,5],
+ prompt:"This depot cluster is sized for mixed EV fleets. The Pylontech 2x stack handles overnight charging load. Add the Ionex swap station for two-wheeler last-mile fleets. Scale to 5 Nodes for large depots.",
+ cta_checks:["t1_noodoe_l2","t1_fleet","t1_dcfc"]
+ },
+ retail:{
+ label:"Retail & Commerce", icon:"&#127978;",
+ tagline:"Activate dead space. Generate $20-65k annually.",
+ persona:"For retail operators, property developers, and commercial landlords.",
+ cfg:"cfg_node", chassis:"ch_l", ess:"ess_fortress", enc:"enc_e2", fff:"fff_hosp",
+ t1:["t1_noodoe_l2","t1_noodoe_dcfc"],
+ t2:["t2_vending","t2_pos","t2_lighting","t2_security","t2_coldstore"],
+ tg:[], diesel:"dr_grid", solar:"sy_south",
+ est_payback:"3-5", est_capex:295000, bar:[30,18,26,26],
+ prompt:"Car parks and forecourts are your highest-value vacant lots. This configuration creates a shaded commercial courtyard with EV charging, vending, and cold storage. Add market stalls in Revenue Streams to stack income.",
+ cta_checks:["t1_noodoe_l2","t2_vending","t2_pos"]
+ },
+ mobility:{
+ label:"Micromobility & Urban Mobility", icon:"&#128690;",
+ tagline:"The infrastructure backbone for the electric street.",
+ persona:"For mobility operators, transit authorities, and urban developers.",
+ cfg:"cfg_node", chassis:"ch_l", ess:"ess_pylontech", enc:"enc_e1", fff:"fff_welfare",
+ t1:["t1_ebike","t1_swap_ionex","t1_swap_gogoro","t1_noodoe_l2"],
+ t2:["t2_scada","t2_lighting","t2_security"],
+ tg:[], diesel:"dr_grid", solar:"sy_ne",
+ est_payback:"4-7", est_capex:260000, bar:[35,22,28,15],
+ prompt:"Your mobility hub charges e-bikes, e-scooters, and last-mile pods while activating the public realm. Select your swap station type -- Ionex for two-wheeler fleets, Gogoro for network operators. Add micro-retail to create a people-first node.",
+ cta_checks:["t1_ebike","t1_swap_ionex","t2_lighting"]
+ },
+ custom:{
+ label:"Custom Deployment", icon:"&#9881;",
+ tagline:"Tell us about your site and we will model the opportunity.",
+ persona:"Open canvas. No preset assumptions.",
+ cfg:"cfg_node", chassis:"ch_m", ess:"ess_pylontech", enc:"enc_none", fff:"fff_none",
+ t1:[], t2:[], tg:[], diesel:"dr_access", solar:"sy_south",
+ est_payback:"--", est_capex:0, bar:[34,15,40,11],
+ prompt:"Start with Your Place -- select your configuration, enclosure, and fit-out. Then add energy exchange equipment and revenue streams. The results panel updates live.",
+ cta_checks:[]
+ }
+ },
+ lean_to:{kw_per_wing:10,price_per_wing:7500},
+ bos:{pv_pct:0.18,ess_pct:0.12},
+ margin:{
+ kit_margin_pct:0.32,
+ volume_tiers:[
+ {min:1, max:1, disc:0.00, label:"1 Cell"},
+ {min:2, max:4, disc:0.08, label:"2-4 Cells"},
+ {min:5, max:8, disc:0.12, label:"5-8 Cells (2-4 Nodes)"},
+ {min:9, max:16, disc:0.16, label:"9-16 Cells"},
+ {min:17, max:999, disc:0.20, label:"17+ Cells (portfolio)"}
+ ]
+ }
+};
+var VIEW = 'host';
+var internalUnlocked = false;
+function $(id){return document.getElementById(id);}
+function pf(id,def){var el=$(id);return el?(parseFloat(el.value)||def):def;}
+function sv(id){var el=$(id);return el?el.value:'';}
+function fmt(n){return '$'+Math.round(n).toLocaleString();}
+function isCardOn(id){var el=$(id);return el&&el.classList.contains('on');}
+function setRevRes(id,val){var el=$(id);if(el)el.textContent=val>0?fmt(val)+'/yr':'$0/yr';}
+function showTab(id){
+ document.querySelectorAll('.tp').forEach(function(p){p.classList.remove('on');});
+ document.querySelectorAll('.tb').forEach(function(b){b.classList.remove('on');});
+ $('tp_'+id).classList.add('on');
+ $('tb_'+id).classList.add('on');
+}
+function setView(v){
+ VIEW=v;
+ $('v_host').classList.toggle('on',v==='host');
+ $('v_dev').classList.toggle('on',v==='dev');
+ $('devIntRes').classList.toggle('hidden',v!=='dev');
+ $('leanToField').classList.toggle('hidden',v!=='dev');
+ $('tb_internal').classList.toggle('hidden',v!=='dev');
+ if(v==='dev'){
+ var db=$('body_sub_dist');
+ if(db&&db.classList.contains('closed')){toggleSub('sub_dist');}
+ }
+}
+function toggleProdCat(id){
+ var body=$('body_'+id), chev=$('chev_'+id);
+ if(!body)return;
+ var open=!body.classList.contains('closed');
+ body.classList.toggle('closed',open);
+ if(chev)chev.innerHTML=open?'&#43;':'&#8722;';
+}
+function toggleCat(id){
+ var body=$('body_'+id), chev=$('chev_'+id);
+ if(!body)return;
+ var open=!body.classList.contains('closed');
+ body.classList.toggle('closed',open);
+ if(chev)chev.innerHTML=open?'&#43;':'&#8722;';
+}
+function toggleSub(id){
+ var body=$('body_'+id), chev=$('chev_'+id);
+ if(!body)return;
+ var open=!body.classList.contains('closed');
+ body.classList.toggle('closed',open);
+ if(chev)chev.innerHTML=open?'&#43;':'&#8722;';
+}
+function buildAppCards(){
+ var grid=$('appCardsGrid');if(!grid)return;
+ var apps=['smartcity','hospitality','fleet','retail','mobility','custom'];
+ grid.innerHTML=apps.map(function(app){
+ var p=DATA.app_presets[app];
+ var barHtml=p.bar.map(function(v,i){
+ var cols=['var(--c-gen)','var(--c-store)','var(--c-dist)','var(--c-place)'];
+ return '<span style="background:'+cols[i]+';flex:'+v+'"></span>';
+ }).join('');
+ var capexStr=p.est_capex>0?fmt(p.est_capex):'Build custom';
+ return '<div class="acard" id="acard_'+app+'" onclick="selectApp(\''+app+'\')">'
+ +'<div class="acard-top">'
+ +'<div class="acard-icon">'+p.icon+'</div>'
+ +'<div class="acard-name">'+p.label+'</div>'
+ +'<div class="acard-desc"></div>'
+ +'</div>'
+ +'<div class="acard-results">'
+ +'<div class="acard-bar">'+barHtml+'</div>'
+ +'<div class="acard-stats">'
+ +'<div class="acard-payback">'+p.est_payback+' yrs payback</div>'
+ +'<div class="acard-capex">est. '+capexStr+'</div>'
+ +'</div>'
+ +'</div>'
+ +'<span class="acard-cta">Selected</span>'
+ +'</div>';
+ }).join('');
+}
+var currentApp='custom';
+function selectApp(app){currentApp=app;
+ document.querySelectorAll('.acard').forEach(function(c){c.classList.remove('on');});
+ var card=$('acard_'+app);if(card)card.classList.add('on');
+ var p=DATA.app_presets[app];if(!p)return;
+ $('dashAppLabel').textContent=p.label;
+ var personaEl=$('dashPersona');
+ if(personaEl) personaEl.textContent=p.persona||'';
+ var taglineEl=$('dashTagline');
+ if(taglineEl) taglineEl.textContent=p.tagline||'';
+ var promptEl=$('dashPromptBanner');
+ if(promptEl && p.prompt){
+ promptEl.textContent=p.prompt;
+ promptEl.style.display='block';
+ }
+ $('landingView').classList.add('hidden');
+ $('dashView').classList.remove('hidden');
+ if($('resSub'))$('resSub').textContent=p.label;
+ setSelectVal('configuration',p.cfg);
+ setSelectVal('chassisType',p.chassis);
+ setSelectVal('essPreset',p.ess);
+ setSelectVal('enclosurePack',p.enc);
+ setSelectVal('fffPack',p.fff);
+ setSelectVal('solarYield',p.solar);
+ setSelectVal('dieselRate',p.diesel);
+ document.querySelectorAll('.ci input[type=checkbox]').forEach(function(cb){cb.checked=false;});
+ function checkItems(arr){arr.forEach(function(id){var cb=document.querySelector('input[data-id="'+id+'"]');if(cb)cb.checked=true;});}
+ checkItems(p.t1||[]);
+ checkItems(p.t2||[]);
+ checkItems(p.tg||[]);
+ if((p.t1||[]).length>0){var b=$('body_cat_t1');if(b&&b.classList.contains('closed'))toggleCat('cat_t1');}
+ if((p.t1||[]).some(function(x){return x.indexOf('t1_')===0;})){var b=$('body_sub_exch');if(b&&b.classList.contains('closed'))toggleSub('sub_exch');}
+ if((p.t2||[]).length>0){var b=$('body_cat_t2');if(b&&b.classList.contains('closed'))toggleCat('cat_t2');}
+ if((p.tg||[]).length>0){var b=$('body_cat_t2');if(b&&b.classList.contains('closed'))toggleCat('cat_t2');}
+ var allCats=['cat_place','cat_t1','cat_t2','cat_prime','cat_rev'];
+ allCats.forEach(function(id){
+ var b=$('body_'+id);
+ var ico=$('chev_'+id);
+ if(b&&!b.classList.contains('closed')){b.classList.add('closed');}
+ if(ico)ico.innerHTML='&#43;';
+ });
+ var allSubs=['sub_gen','sub_store','sub_dist','sub_exch','sub_pump'];
+ allSubs.forEach(function(id){
+ var b=$('body_'+id);
+ var ico=$('chev_'+id);
+ if(b&&!b.classList.contains('closed')){b.classList.add('closed');}
+ if(ico)ico.innerHTML='&#43;';
+ });
+ onConfig();
+ onEssPreset();
+ onEncChange();
+ onFffChange();
+ onChassisChange();
+ updateAllRevCards();
+ if((p.t1||[]).length>0){var bt=$('body_cat_t1');if(bt&&bt.classList.contains('closed'))toggleCat('cat_t1');}
+ if((p.t2||[]).length>0 || (p.tg||[]).length>0){var bt=$('body_cat_t2');if(bt&&bt.classList.contains('closed'))toggleCat('cat_t2');}
+ if(['fleet','mobility','smartcity'].indexOf(app)>=0){
+ var be=$('body_sub_exch');if(be&&be.classList.contains('closed'))toggleSub('sub_exch');
+ }
+ if(['hospitality','retail'].indexOf(app)>=0){
+ var bt=$('body_cat_t2');if(bt&&bt.classList.contains('closed'))toggleCat('cat_t2');
+ }
+ recompute();
+ var desc = DATA.app_descriptions[app];
+ var descEl = $('assetDescText');
+ var descBox = $('assetDescription');
+ if(descEl && desc){ descEl.textContent = desc; }
+ if(descBox){ descBox.style.display = desc ? 'block' : 'none'; }
+ var execBox = $('appExecSummary');
+ var execText = $('appExecText');
+ if(execText && desc){ execText.textContent = desc.substring(0,300)+(desc.length>300?'...':''); }
+ if(execBox){ execBox.style.display = desc ? 'block' : 'none'; }
+}
+function setSelectVal(id,val){
+ var el=$(id);if(!el)return;
+ for(var i=0;i<el.options.length;i++){if(el.options[i].value===val){el.selectedIndex=i;return;}}
+}
+function backToLanding(){
+ $('landingView').classList.remove('hidden');
+ $('dashView').classList.add('hidden');
+}
+function buildEeeList(containerId,items){
+ var el=$(containerId);if(!el)return;
+ el.innerHTML=items.map(function(item){
+ var revPip=item.rev?'<span class="rev-pip">REV</span>':'';
+ var meta=(item.kw?item.kw+'kW -- ':'')+
+ (item.kwh_day?item.kwh_day+' kWh/day -- ':'')+
+ (item.price?'$'+item.price.toLocaleString():'')+
+ (item.note?' ('+item.note+')':'');
+ return '<label class="ci'+(item.rev?' has-rev':'')+'">'
+ +'<input type="checkbox" data-id="'+item.id+'" data-kwh="'+(item.kwh_day||0)+'" data-price="'+(item.price||0)+'" onchange="onEeeChange(this)">'
+ +'<div class="ci-body"><div class="ci-name">'+item.label+revPip+'</div>'
+ +'<div class="ci-meta">'+meta+'</div></div></label>';
+ }).join('');
+}
+function onEeeChange(cb){
+ var allItems=[].concat(DATA.eee_type1,DATA.eee_type2,DATA.tailgate);
+ var item=allItems.find(function(x){return x.id===cb.dataset.id;});
+ if(item&&item.rev){
+ var anyChecked=allItems.filter(function(x){return x.rev===item.rev;}).some(function(x){
+ var el=document.querySelector('input[data-id="'+x.id+'"]');return el&&el.checked;
+ });
+ var card=$(item.rev);
+ if(card){
+ card.classList.toggle('on',anyChecked);
+ if(anyChecked){
+ var rb=$('body_cat_rev');
+ if(rb&&rb.classList.contains('closed'))toggleCat('cat_rev');
+ }
+ }
+ updateRevBadge();
+ }
+ recompute();
+}
+function updateAllRevCards(){
+ var allItems=[].concat(DATA.eee_type1,DATA.eee_type2,DATA.tailgate);
+ var map={};
+ allItems.forEach(function(item){
+ if(!item.rev)return;
+ if(map[item.rev]===undefined)map[item.rev]=false;
+ var cb=document.querySelector('input[data-id="'+item.id+'"]');
+ if(cb&&cb.checked)map[item.rev]=true;
+ });
+ Object.keys(map).forEach(function(cardId){
+ var card=$(cardId);if(card)card.classList.toggle('on',map[cardId]);
+ });
+ updateRevBadge();
+}
+function updateRevBadge(){
+ var any=document.querySelectorAll('.rcard.on').length>0;
+ var b=$('revBadge');if(b)b.classList.toggle('hidden',!any);
+}
+function onPvScale(){
+ var mult = parseFloat(sv('pvMultiplier'))||1;
+ var hintEl = $('pvScaleHint');
+ var cfgHintEl = $('pvConfigHint');
+ if(hintEl){
+ if(mult===1){ hintEl.textContent=''; }
+ else if(mult===2){ hintEl.textContent='Doubling PV means doubling your Cell count too -- this scales your Node to 2 Nodes. Your configuration will update below.'; }
+ else if(mult===3){ hintEl.textContent='Tripling PV = 3x Cell count. Consider stepping up your configuration to match.'; }
+ else{ hintEl.textContent='Half PV: consider lean-to wings instead for flexibility.'; }
+ }
+ recompute();
+}
+function onPumpPreset(){
+ var p=DATA.pump_presets.find(function(x){return x.id===sv('pumpPreset');});
+ if(p&&p.kw)$('pumpKw').value=p.kw;
+ recompute();
+}
+function onConfig(){
+ var cfg=DATA.configurations.find(function(x){return x.id===sv('configuration');});
+ if(!cfg)return;
+ var el=$('essCount');if(!el)return;
+ el.innerHTML='';
+ for(var i=1;i<=cfg.max_ess;i++){
+ var o=document.createElement('option');
+ o.value=i;o.textContent=i+' unit'+(i>1?'s':'');
+ if(i===Math.min(2,cfg.max_ess))o.selected=true;
+ el.appendChild(o);
+ }
+ $('essCountHint').textContent='Max '+cfg.max_ess+' units (1 per Buggy)';
+ recompute();
+}
+function onEssPreset(){
+ var ess=DATA.ess_products.find(function(x){return x.id===sv('essPreset');});
+ if(ess&&ess.price)$('essCostUnit').value=ess.price;
+ recompute();
+}
+function onDieselRate(){
+ var d=DATA.diesel_rates.find(function(x){return x.id===sv('dieselRate');});
+ $('dieselCustomField').classList.toggle('hidden',!(d&&d.rate===null));
+ recompute();
+}
+function onEncChange(){
+ var enc = DATA.enclosure_packs.find(function(x){return x.id===sv('enclosurePack');});
+ var ctx = $('enc_context');
+ if(ctx && enc){
+ if(enc.context){
+ var sqmText = enc.sqm_per_buggy>0 ? enc.sqm_per_buggy+'sqm per Buggy. ' : '';
+ ctx.style.display='block';
+ ctx.innerHTML = sqmText + enc.context;
+ showRevOpportunity('enc', enc.rev_unlocks || []);
+ } else { ctx.style.display='none'; }
+ }
+ recompute();
+}
+function onFffChange(){
+ var fff = DATA.fff_packs.find(function(x){return x.id===sv('fffPack');});
+ var ctx = $('fff_context');
+ if(ctx && fff){
+ if(fff.context){
+ ctx.style.display='block';
+ ctx.innerHTML = fff.context;
+ showRevOpportunity('fff', fff.rev_unlocks || []);
+ } else { ctx.style.display='none'; }
+ }
+ recompute();
+}
+function onChassisChange(){
+ var ch = DATA.chassis_types.find(function(x){return x.id===sv('chassisType');});
+ var ctx = $('chassis_context');
+ if(ctx && ch){
+ ctx.style.display='block';
+ ctx.innerHTML = '$'+ch.inhabit_kit_per_cell.toLocaleString()+' per Cell (2 Buggies). Includes chassis, PV wing structure, fold mechanism, jacks, EEC backbone. Margin already included.';
+ }
+ recompute();
+}
+var REV_LABELS = {
+ ev: {label:'EV charging revenue', card:'rev_card_ev', est:'$15-50k/yr'},
+ ebike: {label:'e-Bike charging revenue',card:'rev_card_ebike', est:'$8-15k/yr'},
+ stalls: {label:'Market stall rental', card:'rev_card_stalls', est:'$10-40k/yr'},
+ tailgate:{label:'Events / tailgate', card:'rev_card_tailgate',est:'$20-80k/yr'},
+ vend: {label:'Vending / coffee', card:'rev_card_vend', est:'$20-50k/yr'},
+ scada: {label:'Remote monitoring fees', card:'rev_card_scada', est:'$4-7k/yr'},
+ medical: {label:'Medical services', card:null, est:'contract'},
+ housing: {label:'Habitation rental', card:null, est:'varies'}
+};
+function showRevOpportunity(source, unlocks){
+ var promptEl = $('rev_opportunity_prompt');
+ if(!promptEl || !unlocks || unlocks.length===0) return;
+ var newStreams = unlocks.filter(function(key){
+ var r = REV_LABELS[key];
+ if(!r || !r.card) return false;
+ var card=$(r.card);
+ return card && !card.classList.contains('on');
+ });
+ if(newStreams.length===0){ promptEl.style.display='none'; return; }
+ var html = '<div style="font-size:10px;letter-spacing:1.5px;text-transform:uppercase;font-weight:700;color:var(--c-rev);margin-bottom:8px">Revenue opportunities unlocked</div>';
+ html += '<div style="font-size:11.5px;color:var(--ink2);margin-bottom:8px">Your selection enables these additional revenue streams. Tap to add:</div>';
+ newStreams.forEach(function(key){
+ var r = REV_LABELS[key];
+ if(!r || !r.card) return;
+ html += '<div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid rgba(45,106,79,0.15)">'
+ +'<div><strong style="font-size:12px;color:var(--navy)">'+r.label+'</strong>'
+ +'<span style="font-size:10px;color:var(--c-rev);margin-left:8px">est. '+r.est+'</span></div>'
+ +'<button data-key="'+key+'" data-card="'+r.card+'" onclick="activateRevStream(this.dataset.key,this.dataset.card)" '
+ +'style="font-size:10px;font-weight:700;letter-spacing:1px;background:var(--c-rev);color:#fff;padding:4px 10px;border-radius:3px;border:none;cursor:pointer">Add +</button>'
+ +'</div>';
+ });
+ promptEl.innerHTML = html;
+ promptEl.style.display = 'block';
+ var rb=$('body_cat_rev');
+ if(rb && rb.classList.contains('closed')) toggleCat('cat_rev');
+}
+function activateRevStream(key, cardId){
+ var card = $(cardId);
+ if(card){
+ card.classList.add('on');
+ updateRevBadge();
+ recompute();
+ card.scrollIntoView({behavior:'smooth', block:'nearest'});
+ }
+ var promptEl=$('rev_opportunity_prompt');
+ if(promptEl){
+ var enc=DATA.enclosure_packs.find(function(x){return x.id===sv('enclosurePack');});
+ if(enc) showRevOpportunity('enc', enc.rev_unlocks||[]);
+ }
+}
+function upgradeEnc(level){
+ var encMap={0:'enc_none',1:'enc_e1',2:'enc_e2',3:'enc_e3'};
+ var el=$('enclosurePack');
+ if(!el)return;
+ for(var i=0;i<el.options.length;i++){
+ if(el.options[i].value===encMap[level]){el.selectedIndex=i;break;}
+ }
+ recompute();
+}
+function upgradeFff(level){
+ var fffMap={0:'fff_none',1:'fff_welfare',2:'fff_office',3:'fff_hosp',4:'fff_housing',5:'fff_medical'};
+ var el=$('fffPack');
+ if(!el)return;
+ for(var i=0;i<el.options.length;i++){
+ if(el.options[i].value===fffMap[level]){el.selectedIndex=i;break;}
+ }
+ recompute();
+}
+function recompute(){
+ try{
+ var pumpCb=document.querySelector('input[data-id="t2_pump"]');
+ var pumpSec=$('pumpSubSection');
+ if(pumpSec) pumpSec.style.display=(pumpCb&&pumpCb.checked)?'block':'none';
+ var pumpKw=pf('pumpKw',0),pumpHrs=pf('pumpHours',24);
+ var pumpKwhDay=pumpKw*pumpHrs;
+ var eeeKwhDay=0,eeeCost=0;
+ document.querySelectorAll('.ci input[type=checkbox]:checked').forEach(function(cb){
+ eeeKwhDay+=parseFloat(cb.dataset.kwh)||0;
+ eeeCost+=parseFloat(cb.dataset.price)||0;
+ });
+ if($('eeeSubtotal'))$('eeeSubtotal').value=(pumpKwhDay+eeeKwhDay).toFixed(1);
+ var sy=DATA.solar_yield.find(function(x){return x.id===sv('solarYield');})||{yield:5.0};
+ var cfg=DATA.configurations.find(function(x){return x.id===sv('configuration');})||{pv_kw:40,buggy_count:4};
+ var pvKw=cfg.pv_kw,buggyCount=cfg.buggy_count;
+ var pvMult=parseFloat(sv('pvMultiplier'))||1;
+ pvKw = pvKw * pvMult;
+ if($('pvConfigHint')){
+ if(pvMult>1) $('pvConfigHint').textContent='Scaled to '+pvKw+'kW -- equivalent to '+Math.round(buggyCount*pvMult)+' Buggies of PV.';
+ else $('pvConfigHint').textContent='';
+ }
+ var wings=pf('leanToWings',0),pvWings=wings*DATA.lean_to.kw_per_wing;
+ var pvTotal=pvKw+pvWings,pvKwhDay=pvTotal*sy.yield;
+ if($('pvBaseline'))$('pvBaseline').value=pvKw+' kW';
+ if($('pvTotal'))$('pvTotal').value=pvTotal+' kW';
+ if($('pvDailyGen'))$('pvDailyGen').value=pvKwhDay.toFixed(0)+' kWh/day';
+ var ch=DATA.chassis_types.find(function(x){return x.id===sv('chassisType');})||{inhabit_kit_per_cell:50000};
+ var cellCount = buggyCount / 2; 
+ var kitPerCell = ch.inhabit_kit_per_cell || 50000;
+ var kitPerBuggy = kitPerCell / 2; 
+ var essCount=pf('essCount',2);
+ var essProd=DATA.ess_products.find(function(x){return x.id===sv('essPreset');})||{};
+ var essCostUnit=pf('essCostUnit',0);
+ var totalEssKwh=essProd.kwh?essProd.kwh*essCount:0;
+ var totalEssCost=essCostUnit*essCount;
+ if($('totalEssKwh'))$('totalEssKwh').value=totalEssKwh;
+ if($('totalEssCost'))$('totalEssCost').value=totalEssCost;
+ var enc=DATA.enclosure_packs.find(function(x){return x.id===sv('enclosurePack');})||{price_per_buggy:0};
+ var fff=DATA.fff_packs.find(function(x){return x.id===sv('fffPack');})||{price_per_buggy:0};
+ var encCost=enc.price_per_buggy*buggyCount,fffCost=fff.price_per_buggy*buggyCount;
+ var wingCost=wings*DATA.lean_to.price_per_wing;
+ var kitList=kitPerCell*cellCount+wingCost; 
+ var tier=DATA.margin.volume_tiers.find(function(t){return cellCount>=t.min&&cellCount<=t.max;})||{disc:0};
+ var kitNet=kitList*(1-tier.disc);
+ var bosInteg=pf('bosIntegration',35000);
+ var inhabit=kitNet,dev=totalEssCost+eeeCost+encCost+fffCost+bosInteg;
+ var totalCapex=inhabit+dev;
+ var dr=DATA.diesel_rates.find(function(x){return x.id===sv('dieselRate');})||{rate:0.50};
+ var dieselRate=dr.rate!==null?dr.rate:pf('dieselCustom',0.50);
+ var annualOffset=pvKwhDay*365*dieselRate;
+ var payback=annualOffset>0?totalCapex/annualOffset:0;
+ if($('sub_kit'))$('sub_kit').textContent = '$'+Math.round(kitNet).toLocaleString()+' ('+cellCount+' Cell'+(cellCount>1?'s':'')+' x '+fmt(kitPerCell)+')';
+ if($('sub_enc'))$('sub_enc').textContent = encCost>0 ? '$'+Math.round(encCost).toLocaleString() : 'None';
+ if($('sub_fff'))$('sub_fff').textContent = fffCost>0 ? '$'+Math.round(fffCost).toLocaleString() : 'None';
+ if($('sub_place_total'))$('sub_place_total').textContent = '$'+Math.round(kitNet+encCost+fffCost).toLocaleString();
+ if($('sub_ess_total'))$('sub_ess_total').textContent = '$'+Math.round(totalEssCost).toLocaleString();
+ var t1Cost=0;
+ var t1Ids=['t1_noodoe_l2','t1_l2','t1_dcfc','t1_fleet','t1_ebike','t1_swap','t1_ego','t1_constr_batt'];
+ t1Ids.forEach(function(id){
+ var cb=document.querySelector('input[data-id="'+id+'"]:checked');
+ if(cb) t1Cost+=parseFloat(cb.dataset.price)||0;
+ });
+ if($('sub_t1_total'))$('sub_t1_total').textContent = t1Cost>0 ? '$'+Math.round(t1Cost).toLocaleString() : '--';
+ var t2Cost=0;
+ var t2Ids=['t2_pump','t2_scada','t2_kitchen','t2_lighting','t2_hvac','t2_security','t2_vending','t2_pos','t2_av','t2_medical','t2_coldstore','t2_heatpump'];
+ var tgIds=['tg_keg','tg_fridge','tg_hotfood','tg_ice','tg_freezer','tg_pos','tg_furniture','tg_light'];
+ t2Ids.concat(tgIds).forEach(function(id){
+ var cb=document.querySelector('input[data-id="'+id+'"]:checked');
+ if(cb) t2Cost+=parseFloat(cb.dataset.price)||0;
+ });
+ if($('sub_t2_total'))$('sub_t2_total').textContent = t2Cost>0 ? '$'+Math.round(t2Cost).toLocaleString() : '--';
+ var encLevels = {enc_none:0, enc_e1:1, enc_e2:2, enc_e3:3};
+ var fffLevels = {fff_none:0, fff_welfare:1, fff_office:2, fff_hosp:3, fff_housing:4, fff_medical:5};
+ var currentEncId = sv('enclosurePack');
+ var currentFffId = sv('fffPack');
+ var currentEncLevel = encLevels[currentEncId]||0;
+ var currentFffLevel = fffLevels[currentFffId]||0;
+ var minEnc = 0, minFff = 0;
+ var minEncReason = '', minFffReason = '';
+ var encRules = [
+ {id:'t2_kitchen', minEnc:2, minFff:1, reason:'Kitchen requires weatherproof enclosure (min E2)'},
+ {id:'t2_hvac', minEnc:2, minFff:0, reason:'HVAC requires weatherproof enclosure (min E2)'},
+ {id:'t2_coldstore',minEnc:2, minFff:0, reason:'Cold store requires weatherproof enclosure (min E2)'},
+ {id:'t2_medical', minEnc:3, minFff:5, reason:'Medical station requires fully insulated enclosure (E3)'},
+ {id:'t2_vending', minEnc:2, minFff:3, reason:'Vending requires weatherproof enclosure + hospitality FFF'},
+ {id:'t2_pos', minEnc:1, minFff:3, reason:'POS terminal requires min membrane + hospitality FFF'},
+ {id:'t2_av', minEnc:1, minFff:0, reason:'AV system requires min membrane shelter'},
+ {id:'tg_keg', minEnc:1, minFff:3, reason:'Keg/bar setup requires min membrane + hospitality FFF'},
+ {id:'tg_fridge', minEnc:2, minFff:3, reason:'Commercial fridge requires weatherproof (E2) + hospitality FFF'},
+ {id:'tg_hotfood', minEnc:1, minFff:3, reason:'Hot food station requires min shelter + hospitality FFF'},
+ {id:'t2_heatpump', minEnc:3, minFff:0, reason:'Heat pump requires fully insulated (E3) for efficiency'},
+ {id:'t2_lighting', minEnc:0, minFff:0, reason:''}
+ ];
+ var upgradeWarnings = [];
+ encRules.forEach(function(rule){
+ if(!rule.reason) return;
+ var cb = document.querySelector('input[data-id="'+rule.id+'"]:checked');
+ if(!cb) return;
+ if(rule.minEnc > minEnc){ minEnc = rule.minEnc; minEncReason = rule.reason; }
+ if(rule.minFff > minFff){ minFff = rule.minFff; minFffReason = rule.reason; }
+ });
+ var appEncMin = {pump:0, construction:2, market:2, events:1, municipal:3, custom:0};
+ var warnEl = $('enc_upgrade_warn');
+ var warnHtml = '';
+ if(minEnc > currentEncLevel){
+ var encNames={0:'None',1:'E1 Membrane',2:'E2 Polycarbonate',3:'E3 Insulated Panel'};
+ warnHtml += '<div style="background:rgba(240,180,41,0.1);border:1px solid rgba(240,180,41,0.4);border-radius:4px;padding:8px;margin-top:8px;font-size:11.5px;color:#92400e">'
+ +'<strong>Enclosure upgrade recommended:</strong> '+minEncReason+'<br>'
+ +'<a href="#" onclick="upgradeEnc('+minEnc+');return false" style="color:var(--c-dist);font-weight:700">Upgrade to '+encNames[minEnc]+'</a></div>';
+ }
+ if(minFff > currentFffLevel){
+ var fffNames={0:'None',1:'Welfare basic',2:'Site office',3:'Hospitality',4:'Habitation',5:'Medical premium'};
+ warnHtml += '<div style="background:rgba(107,92,231,0.08);border:1px solid rgba(107,92,231,0.25);border-radius:4px;padding:8px;margin-top:6px;font-size:11.5px;color:var(--c-place)">'
+ +'<strong>FFF upgrade recommended:</strong> '+minFffReason+'<br>'
+ +'<a href="#" onclick="upgradeFff('+minFff+');return false" style="color:var(--c-place);font-weight:700">Upgrade to '+fffNames[minFff]+'</a></div>';
+ }
+ if(warnEl) warnEl.innerHTML = warnHtml;
+ var revDays=pf('rev_days_year',300);
+ var evY=isCardOn('rev_card_ev')?pf('rev_ev_count',2)*pf('rev_ev_sessions',4)*pf('rev_ev_kwh_session',18)*pf('rev_ev_rate',0.35)*revDays:0;
+ var ebikeY=isCardOn('rev_card_ebike')?pf('rev_ebike_rate',3)*pf('rev_ebike_sessions',12)*revDays:0;
+ var sm=sv('rev_swap_model')||'swap';
+ var swapY=0;
+ if(isCardOn('rev_card_swap')){
+ if(sm==='swap'||sm==='hybrid')swapY+=pf('rev_swap_daily',15)*pf('rev_swap_fee',9)*revDays;
+ if(sm==='subscription'||sm==='hybrid')swapY+=pf('rev_swap_subs',20)*pf('rev_swap_sub_fee',120)*12;
+ var sf=$('rev_swap_sess'),ssf=$('rev_swap_sub');
+ if(sf)sf.classList.toggle('hidden',sm==='subscription');
+ if(ssf)ssf.classList.toggle('hidden',sm==='swap');
+ }
+ var egoY=isCardOn('rev_card_ego')?pf('rev_ego_rate',8)*pf('rev_ego_slots',3)*revDays:0;
+ var conY=isCardOn('rev_card_constr')?pf('rev_constr_rate',25)*pf('rev_constr_slots',2)*revDays:0;
+ var scadaY=isCardOn('rev_card_scada')?pf('rev_scada_monthly',350)*12:0;
+ var vendY=isCardOn('rev_card_vend')?pf('rev_vend_count',1)*pf('rev_vend_daily',80)*revDays:0;
+ var tgY=isCardOn('rev_card_tailgate')?pf('rev_tg_events',20)*pf('rev_tg_attend',150)*pf('rev_tg_spend',22)*(pf('rev_tg_margin',62)/100):0;
+ var stallY=pf('rev_stall_count',0)*pf('rev_stall_daily',120)*revDays;
+ setRevRes('rev_ev_result',evY);setRevRes('rev_ebike_result',ebikeY);
+ setRevRes('rev_swap_result',swapY);setRevRes('rev_ego_result',egoY);
+ setRevRes('rev_constr_result',conY);setRevRes('rev_scada_result',scadaY);
+ setRevRes('rev_vend_result',vendY);setRevRes('rev_tg_result',tgY);
+ setRevRes('rev_stall_result',stallY);
+ var totalRev=evY+ebikeY+swapY+egoY+conY+scadaY+vendY+tgY+stallY;
+ var totalBenefit=annualOffset+totalRev;
+ var pbRev=totalBenefit>0?totalCapex/totalBenefit:0;
+ if($('r_capex'))$('r_capex').textContent=fmt(totalCapex);
+ if($('r_capex_note'))$('r_capex_note').textContent='INHABIT '+fmt(inhabit)+' + Dev '+fmt(dev);
+ if($('r_offset'))$('r_offset').textContent=fmt(annualOffset)+'/yr';
+ if($('r_payback'))$('r_payback').textContent=payback>0?payback.toFixed(1)+' yrs':'--';
+ if($('r_20yr'))$('r_20yr').textContent=fmt(annualOffset*20);
+ if($('r_rev'))$('r_rev').textContent=totalRev>0?fmt(totalRev)+'/yr':'--';
+ if($('r_pb_rev'))$('r_pb_rev').textContent=(totalRev>0&&pbRev>0)?pbRev.toFixed(1)+' yrs':'--';
+ if($('r_rev20'))$('r_rev20').textContent=totalRev>0?fmt(totalRev*20):'--';
+ var items=[{l:'EV charging',v:evY},{l:'e-Bike',v:ebikeY},{l:'Swap station',v:swapY},
+ {l:'Tool hire',v:egoY},{l:'Constr. batt.',v:conY},{l:'Monitoring',v:scadaY},
+ {l:'Vending',v:vendY},{l:'Events',v:tgY},{l:'Market stalls',v:stallY}];
+ var active=items.filter(function(r){return r.v>0;});
+ var sHtml=active.length===0
+ ?'<div class="rrow" style="color:rgba(255,255,255,0.25);font-style:italic">No revenue streams active</div>'
+ :active.map(function(r){return '<div class="rrow"><span>'+r.l+'</span><strong>'+fmt(r.v)+'/yr</strong></div>';}).join('')
+ +'<div class="rrow tot"><span>Total</span><strong>'+fmt(totalRev)+'/yr</strong></div>';
+ if($('revStack'))$('revStack').innerHTML=sHtml;
+ var bt=inhabit+totalEssCost+bosInteg+(fffCost+encCost)||1;
+ if($('bar_kit'))$('bar_kit').style.flex=(inhabit/bt*100).toFixed(1);
+ if($('bar_ess'))$('bar_ess').style.flex=(totalEssCost/bt*100).toFixed(1);
+ if($('bar_bos'))$('bar_bos').style.flex=(bosInteg/bt*100).toFixed(1);
+ if($('bar_fff'))$('bar_fff').style.flex=((fffCost+encCost)/bt*100).toFixed(1);
+ if($('bl_kit'))$('bl_kit').textContent='Kit -- '+Math.round(inhabit/bt*100)+'% '+fmt(inhabit);
+ if($('bl_ess'))$('bl_ess').textContent='ESS -- '+Math.round(totalEssCost/bt*100)+'% '+fmt(totalEssCost);
+ if($('bl_bos'))$('bl_bos').textContent='BOS -- '+Math.round(bosInteg/bt*100)+'% '+fmt(bosInteg);
+ if($('bl_fff'))$('bl_fff').textContent='FFF -- '+Math.round((fffCost+encCost)/bt*100)+'% '+fmt(fffCost+encCost);
+ if($('r_kitlist'))$('r_kitlist').textContent=fmt(kitList)+' ('+cellCount+' Cells x '+fmt(kitPerCell)+')';
+ if($('r_disc'))$('r_disc').textContent=Math.round(tier.disc*100)+'% vol. disc';
+ if($('r_kitnet'))$('r_kitnet').textContent=fmt(kitNet)+' (net after discount)';
+ if(internalUnlocked)renderKitTable(kitList,kitNet,tier.disc,buggyCount,kitPerBuggy,wingCost);
+ }catch(e){console.error(e);}
+}
+function renderKitTable(kitList,kitNet,disc,buggyCount,kpb,wingCost){
+ var rows=[
+ {item:'Chassis + PV per Buggy',unit:'$/Buggy',list:kpb,qty:buggyCount},
+ {item:'Lean-to wings',unit:'lump',list:wingCost,qty:1},
+ {item:'Volume discount ('+Math.round(disc*100)+'%)',unit:'',list:-kitList*disc,qty:1,note:true}
+ ];
+ $('kitBody').innerHTML=rows.map(function(r){
+ return '<tr><td'+(r.note?' style="color:var(--c-store)"':'')+'>'+r.item+'</td><td>'+r.unit+'</td>'
+ +'<td>$'+Math.abs(r.list).toLocaleString()+'</td><td>'+(r.qty>1?r.qty:'')+'</td>'
+ +'<td>'+(r.note?'('+Math.round(Math.abs(r.list)).toLocaleString()+')'
+ :'$'+Math.round(Math.abs(r.list*r.qty)).toLocaleString())+'</td>'
+ +'<td>'+(r.note?Math.round(disc*100)+'%':'')+'</td><td>--</td></tr>';
+ }).join('');
+ $('ft_list').textContent='$'+Math.round(kitList).toLocaleString();
+ $('ft_net').textContent='$'+Math.round(kitNet).toLocaleString();
+}
+function buildPlans(){
+ var g=$('plansGrid');if(!g)return;
+ g.innerHTML=DATA.configurations.map(function(cfg){
+ return '<div class="plan-card"><div class="pname">'+cfg.label+'</div>'
+ +'<div class="pconfig">'+cfg.buggy_count+' Buggies -- '+cfg.pv_kw+' kW PV baseline</div>'
+ +'<div class="pstat"><span>Max ESS units</span><strong>'+cfg.max_ess+'</strong></div>'
+ +'<div class="pstat"><span>Cells</span><strong>'+cfg.buggy_count/2+'</strong></div>'
+ +'</div>';
+ }).join('');
+}
+function buildProduct(){
+ var pg=$('priceSheetGrid');if(pg){
+ pg.innerHTML=DATA.price_sheet.filter(function(p){return p.cat==='inv';}).map(function(p){
+ return '<div class="pitem" style="border-left:3px solid var(--c-dist)">'
+ +'<div class="pn">'+p.sku+'</div>'
+ +'<div class="ps">'+p.desc+'</div>'
+ +'<div class="pp">$'+p.price.toLocaleString()+'</div></div>';
+ }).join('');
+ }
+ var eg=$('essGrid');if(eg){
+ eg.innerHTML=DATA.ess_products.filter(function(e){return e.price;}).map(function(e){
+ var note=e.note?'<div class="ps" style="color:var(--c-rev);margin-top:2px">'+e.note+'</div>':'';
+ var chassis=e.chassis?'<div class="ps">Chassis: '+e.chassis+(e.kw?' -- '+e.kw+'kW':'')+(e.kwh?'/'+e.kwh+'kWh':'')+'</div>':'';
+ return '<div class="pitem" style="border-left:3px solid var(--c-store)">'
+ +'<div class="pn">'+e.label+'</div>'+chassis+note
+ +(e.price?'<div class="pp">$'+e.price.toLocaleString()+'</div>':'')+'</div>';
+ }).join('');
+ }
+ var t1g=$('eeeT1Grid');if(t1g){
+ t1g.innerHTML=DATA.eee_type1.map(function(e){
+ var meta=(e.kw?e.kw+'kW -- ':'')+e.kwh_day+'kWh/day'+(e.note?' -- '+e.note:'');
+ return '<div class="pitem" style="border-left:3px solid var(--c-exch)">'
+ +'<div class="pn">'+e.label+'</div>'
+ +'<div class="ps">'+meta+'</div>'
+ +(e.price?'<div class="pp">$'+e.price.toLocaleString()+'</div>':'')+'</div>';
+ }).join('');
+ }
+ var t2g=$('eeeT2Grid');if(t2g){
+ t2g.innerHTML=DATA.eee_type2.filter(function(e){return e.price>0;}).map(function(e){
+ return '<div class="pitem" style="border-left:3px solid var(--c-mkt)">'
+ +'<div class="pn">'+e.label+'</div>'
+ +'<div class="ps">'+(e.kw?e.kw+'kW -- ':'')+e.kwh_day+' kWh/day</div>'
+ +'<div class="pp">$'+e.price.toLocaleString()+'</div></div>';
+ }).join('');
+ }
+ var plg=$('placeGrid');if(plg){
+ var enc=DATA.enclosure_packs.map(function(e){
+ return '<div class="pitem" style="border-left:3px solid var(--c-place)">'
+ +'<div class="pn">'+e.label+'</div>'
+ +(e.context?'<div class="ps">'+e.context.substring(0,80)+'...</div>':'')
+ +(e.price_per_buggy>0?'<div class="pp">$'+e.price_per_buggy.toLocaleString()+'/Buggy</div>':'<div class="pp">Included</div>')
+ +'</div>';
+ });
+ var fff=DATA.fff_packs.map(function(f){
+ return '<div class="pitem" style="border-left:3px solid var(--c-place);opacity:0.9">'
+ +'<div class="pn">FFF: '+f.label+'</div>'
+ +(f.context?'<div class="ps">'+f.context.substring(0,70)+'...</div>':'')
+ +(f.price_per_buggy>0?'<div class="pp">$'+f.price_per_buggy.toLocaleString()+'/Buggy</div>':'<div class="pp">None</div>')
+ +'</div>';
+ });
+ plg.innerHTML = enc.concat(fff).join('');
+ }
+}
+function checkGate(){
+ if($('gateInput').value.trim()==='inhabit2026'){
+ internalUnlocked=true;
+ $('gateWrap').classList.add('hidden');
+ $('internalContent').classList.remove('hidden');
+ recompute();
+ }else{$('gateError').classList.remove('hidden');}
+}
+function dlSelf(){
+ var html = document.documentElement.outerHTML;
+ // Use data URI - works on iPad Safari unlike Blob URLs
+ var encoded = 'data:text/html;charset=utf-8,' + encodeURIComponent(html);
+ var a = document.createElement('a');
+ a.href = encoded;
+ a.download = 'INHABIT_ExP_Configurator.html';
+ document.body.appendChild(a);
+ a.click();
+ document.body.removeChild(a);
+}
+function popSel(id,arr,labelKey,valKey,defIdx,priceKey){
+ var el=$(id);if(!el)return;
+ el.innerHTML=arr.map(function(item,i){
+ var priceStr='';
+ if(priceKey && item[priceKey]!=null){
+ if(priceKey==='price_per_buggy'){
+ priceStr = item[priceKey]>0 ? ' +$'+item[priceKey].toLocaleString()+'/Buggy' : ' (included)';
+ } else if(priceKey==='label_price'){
+ priceStr = ' ' + item[priceKey]; 
+ } else if(priceKey==='price'){
+ priceStr = item[priceKey]!=null ? ' $'+item[priceKey].toLocaleString() : '';
+ }
+ }
+ return '<option value="'+item[valKey]+'"'+(i===defIdx?' selected':'')+'>'+item[labelKey]+priceStr+'</option>';
+ }).join('');
+}
+function init(){
+ popSel('pumpPreset',DATA.pump_presets,'label','id',0);
+ popSel('solarYield',DATA.solar_yield,'label','id',2);
+ popSel('dieselRate',DATA.diesel_rates,'label','id',1);
+ popSel('chassisType',DATA.chassis_types,'label','id',2,'label_price');
+ popSel('configuration',DATA.configurations,'label','id',1);
+ popSel('essPreset',DATA.ess_products,'label','id',0,'price');
+ popSel('enclosurePack',DATA.enclosure_packs,'label','id',0,'price_per_buggy');
+ popSel('fffPack',DATA.fff_packs,'label','id',0,'price_per_buggy');
+ buildEeeList('eeeType1List',DATA.eee_type1);
+ buildEeeList('eeeType2List',DATA.eee_type2);
+ buildEeeList('tailgateList',DATA.tailgate);
+ buildEeeList('inverterList',DATA.price_sheet.filter(function(p){return p.cat==='inv';}));
+ buildEeeList('batteryModList',DATA.price_sheet.filter(function(p){return p.cat==='ess'||p.cat==='aio';}));
+ buildAppCards();
+ buildPlans();
+ buildProduct();
+ setView('host');
+ onConfig();
+ onEssPreset();
+ onEncChange();
+ onFffChange();
+ onChassisChange();
+}
+if(document.readyState==='loading'){
+ document.addEventListener('DOMContentLoaded',init);
+}else{init();}</script>
+</body>
+</html></div></div>
